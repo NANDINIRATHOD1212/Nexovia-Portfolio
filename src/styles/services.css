@@ -1,0 +1,220 @@
+#services {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.section-label {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+#services .sticky-column {
+  position: sticky;
+  top: 96px;
+}
+#services .sticky-column .lead {
+  margin: 20px 0 30px;
+}
+.scene {
+  background: var(--blue);
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 480/310;
+  position: relative;
+}
+.scene svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.scene text {
+  font-family: var(--font-inter), sans-serif;
+}
+.offer {
+  border-top: 1px solid #c9d5f3;
+}
+.offer:last-child {
+  border-bottom: 1px solid #c9d5f3;
+}
+.offer > h3 > button {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 32px;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 21px 0;
+  min-height: 60px;
+  font:
+    600 clamp(18px, 1.65vw, 23px)/1.25 var(--font-sora),
+    sans-serif;
+  letter-spacing: -0.02em;
+  transition:
+    color 0.2s,
+    padding 0.35s var(--ease);
+}
+.offer button small {
+  font:
+    500 15px/1 var(--font-inter),
+    sans-serif;
+  color: var(--slate);
+  letter-spacing: 0;
+}
+.offer button > .icon {
+  justify-self: end;
+  width: 26px;
+  height: 26px;
+  color: var(--blue);
+  transition: transform 0.4s var(--ease);
+}
+.offer > h3 > button:hover {
+  color: var(--blue);
+  padding-left: 8px;
+}
+.offer.is-active button > .icon {
+  transform: rotate(45deg);
+}
+.offer.is-active > h3 > button {
+  color: var(--blue);
+  padding-left: 0;
+}
+.collapse-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.45s var(--ease),
+    visibility 0s 0.45s;
+  visibility: hidden;
+}
+.is-active > .collapse-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.collapse-panel > div {
+  overflow: hidden;
+}
+.offer .offer-body {
+  padding: 0 12px 28px 50px;
+}
+.offer .offer-body > p {
+  color: #43527a;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+.chips li {
+  background: #fff;
+  border: 1px solid #d3ddf7;
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.offer .scene {
+  display: none;
+  margin-bottom: 18px;
+  border-radius: 18px;
+}
+.dash-flow {
+  animation: dash 1.4s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.bob {
+  animation: bb 5s ease-in-out infinite alternate;
+}
+.bob.bob-reverse {
+  animation-direction: alternate-reverse;
+}
+@keyframes bb {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+.pop {
+  animation: pop 4.8s var(--ease) infinite;
+  animation-delay: var(--w, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pop {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  12%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+@media (max-width: 980px) {
+  #services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #services .sticky-column {
+    position: static;
+  }
+  #services .scene-frame {
+    display: none;
+  }
+  #services .sticky-column .lead {
+    margin-bottom: 0;
+  }
+  .offer .scene {
+    display: block;
+  }
+  .offer .offer-body {
+    padding: 0 0 26px;
+  }
+  .offer > h3 > button {
+    grid-template-columns: 34px minmax(0, 1fr) 28px;
+  }
+}
+
+.scene-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--blue);
+  aspect-ratio: 480 / 310;
+}
+/* Sine-eased x and y movement a quarter turn apart traces the ellipse */
+.orbit-x {
+  animation: orbit-x 3.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+.orbit-y {
+  animation: orbit-y 3.5s cubic-bezier(0.37, 0, 0.63, 1) -1.75s infinite alternate;
+}
+@keyframes orbit-x {
+  from {
+    transform: translateX(-158px);
+  }
+  to {
+    transform: translateX(158px);
+  }
+}
+@keyframes orbit-y {
+  from {
+    transform: translateY(92px);
+  }
+  to {
+    transform: translateY(-92px);
+  }
+}

@@ -1,0 +1,172 @@
+.page-hero {
+  background: var(--blue);
+  color: #fff;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 620px;
+  height: 620px;
+  border: 1.5px solid #ffffff42;
+  border-radius: 50%;
+  right: -160px;
+  top: -190px;
+  background: radial-gradient(
+    closest-side,
+    transparent 70%,
+    #ffffff33 70.3%,
+    #ffffff33 70.6%,
+    #ffffff0d 70.9%
+  );
+}
+.page-hero > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px 64px;
+  align-items: center;
+}
+.page-hero h1 {
+  font-size: clamp(34px, 4.6vw, 60px);
+}
+.page-hero p {
+  margin: 22px 0 28px;
+  font-size: 18.5px;
+  color: #e6edff;
+  max-width: 56ch;
+}
+.back-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.page-hero .scene {
+  background: #1539aa;
+}
+.detail-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.detail-columns h2 {
+  font-size: 25px;
+  margin-bottom: 16px;
+}
+.detail-columns li {
+  display: flex;
+  gap: 11px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.detail-columns li .icon {
+  color: var(--blue);
+  margin-top: 3px;
+}
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.related-links a {
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid #d3ddf7;
+  font-weight: 500;
+}
+.related-links a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.prose-page {
+  max-width: 720px;
+}
+.prose-page h2 {
+  font-size: 27px;
+  margin: 44px 0 12px;
+}
+.prose-page p {
+  margin-bottom: 16px;
+  font-size: 17.5px;
+}
+.prose-page li {
+  padding: 8px 0 8px 22px;
+  position: relative;
+  font-size: 17px;
+}
+.prose-page li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.prose-page .draft-note {
+  background: var(--wash);
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+@media (max-width: 860px) {
+  .page-hero > div,
+  .detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.page-hero.is-compact {
+  padding-block: clamp(48px, 6vw, 84px);
+}
+.page-hero.is-compact > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page-hero.is-compact p:last-child {
+  margin-bottom: 0;
+}
+/* Booking and review pages: the form sits in a raised panel */
+.panel-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.panel {
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow:
+    0 50px 100px -60px #0b1b3fa6,
+    0 0 0 1px var(--line);
+}
+.panel form,
+.panel .form-result {
+  padding: clamp(20px, 3vw, 40px);
+}
+.panel-page .detail-list li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.panel-page .detail-list .icon {
+  color: var(--blue);
+  margin-top: 4px;
+}
+@media (max-width: 860px) {
+  .panel-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.panel form .note {
+  margin-top: 14px;
+}

@@ -1,0 +1,325 @@
+#home {
+  position: relative;
+  margin-top: -76px;
+  padding-top: calc(76px + clamp(28px, 4.4vw, 64px));
+  padding-bottom: clamp(48px, 5vw, 80px);
+  overflow: clip;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  min-height: min(900px, 100svh);
+}
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: radial-gradient(60% 80% at 82% 42%, #cfdcff 0, #e9f0ff 45%, #fff 78%);
+}
+#home::after {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: -2;
+  background-image:
+    linear-gradient(#1f4fe017 1px, transparent 1px), linear-gradient(90deg, #1f4fe017 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: drift 14s linear infinite;
+  -webkit-mask: linear-gradient(100deg, #0005, #000);
+  mask: linear-gradient(100deg, #0005, #000);
+}
+@keyframes drift {
+  to {
+    transform: translate(48px, 48px);
+  }
+}
+#home canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 74px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+}
+h1 span {
+  display: block;
+  white-space: nowrap;
+}
+h1 .text-brand {
+  color: var(--blue);
+}
+#home .lead {
+  margin: 26px 0 30px;
+  max-width: 54ch;
+}
+#home .button-row .text-link {
+  margin-left: 6px;
+}
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 10px 30px;
+  margin-top: 36px;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.hero-highlights li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.hero-highlights .icon {
+  color: var(--blue);
+}
+.stage {
+  position: relative;
+  height: clamp(440px, 46vw, 640px);
+}
+.float-card {
+  position: absolute;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 24px 50px -22px #0b1b3f73,
+    0 2px 6px #0b1b3f14;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 13px 14px;
+  transform: translate(calc(var(--px, 0) * var(--d) * 1px), calc(var(--py, 0) * var(--d) * 1px));
+  animation: bob 7s ease-in-out infinite alternate;
+  animation-delay: var(--t);
+}
+@keyframes bob {
+  from {
+    margin-top: -7px;
+  }
+  to {
+    margin-top: 7px;
+  }
+}
+.float-card .float-title {
+  font:
+    600 13.5px/1.2 var(--font-inter),
+    sans-serif;
+  letter-spacing: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.float-card .float-title .icon {
+  color: var(--blue);
+}
+.float-agent {
+  left: 0;
+  top: 7%;
+  width: 206px;
+  --d: 14;
+  --t: -2s;
+}
+.float-agent li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  color: var(--slate);
+}
+.float-agent li i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #c6d3f5;
+  flex: none;
+}
+.float-agent li.is-done i {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.float-agent li.is-done {
+  color: var(--ink);
+}
+.float-agent li.is-running i {
+  border-color: var(--blue);
+  border-right-color: transparent;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.float-code {
+  right: 0;
+  top: 0;
+  width: 212px;
+  --d: -10;
+  --t: -4s;
+  background: var(--ink);
+  color: #c9d6f6;
+  font:
+    500 13px/1.7 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  box-shadow: 0 24px 50px -20px #0b1b3fb0;
+}
+.float-code b {
+  color: #fff;
+  font-weight: 500;
+}
+.float-code i {
+  color: var(--sky);
+  font-style: normal;
+}
+.float-phone {
+  right: 1%;
+  bottom: 2%;
+  width: 122px;
+  height: 238px;
+  border: 5px solid var(--ink);
+  border-radius: 27px;
+  padding: 11px;
+  --d: 20;
+  --t: -1s;
+}
+.float-phone s {
+  display: block;
+  border-radius: 8px;
+  background: var(--wash);
+  height: 16px;
+  margin-top: 7px;
+}
+.float-phone s:nth-of-type(1) {
+  background: var(--blue);
+  height: 62px;
+  margin-top: 8px;
+}
+.float-phone s:nth-of-type(3) {
+  width: 62%;
+}
+.float-phone em {
+  display: block;
+  font:
+    600 13px/1 var(--font-sora),
+    sans-serif;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 99px;
+  text-align: center;
+  padding: 9px 0;
+  margin-top: 13px;
+}
+.float-deploy {
+  left: 3%;
+  bottom: 7%;
+  width: 218px;
+  --d: -16;
+  --t: -5s;
+}
+.float-deploy p:not(.float-title) {
+  display: flex;
+  justify-content: space-between;
+  color: var(--slate);
+}
+.float-deploy u {
+  display: block;
+  height: 6px;
+  border-radius: 9px;
+  background: var(--wash);
+  margin: 5px 0 9px;
+  overflow: hidden;
+}
+.float-deploy u::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--blue);
+  width: 100%;
+  transform-origin: 0 0;
+  animation: load 6s var(--ease) infinite;
+}
+.float-deploy u.is-delayed::after {
+  animation-delay: 0.7s;
+}
+@keyframes load {
+  0% {
+    transform: scaleX(0);
+  }
+  45%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 980px) {
+  h1 {
+    font-size: clamp(26px, 8.9vw, 64px);
+  }
+  #home {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  #home::before {
+    background: radial-gradient(90% 45% at 50% 78%, #cfdcff 0, #e9f0ff 55%, #fff 100%);
+  }
+  .stage {
+    height: 560px;
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+  }
+}
+@media (max-width: 560px) {
+  .stage {
+    height: 520px;
+  }
+  .hero-highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #home .button-row .btn {
+    width: 100%;
+  }
+  #home .button-row .text-link {
+    margin: auto;
+  }
+  .float-agent {
+    width: 172px;
+    top: 0;
+  }
+  .float-code {
+    width: auto;
+    top: 3%;
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 10px;
+  }
+  .float-code .code-keyword {
+    display: none;
+  }
+  .float-code .code-extra {
+    display: none;
+  }
+  .float-phone {
+    width: 100px;
+    height: 196px;
+    border-radius: 23px;
+  }
+  .float-phone s:nth-of-type(1) {
+    height: 44px;
+  }
+  .float-deploy {
+    width: 178px;
+    bottom: 2%;
+  }
+  .float-card {
+    padding: 11px 12px;
+  }
+}
