@@ -6,20 +6,19 @@ import { Menu } from "lucide-react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { DialogButton } from "@/components/ui/DialogButton";
 import { Logo } from "@/components/ui/Logo";
-import { navigation } from "@/content/site";
+import { menu } from "@/content/site";
 
-/** Homepage sections in page order. An empty value means no menu item is highlighted there. */
+/** Homepage sections in page order. Sections without a menu item highlight nothing. */
 const sections: Record<string, string> = {
-  home: "/",
+  home: "",
+  review: "",
   services: "/#services",
-  approach: "/#approach",
-  why: "",
-  industries: "/#industries",
-  process: "",
+  industries: "",
+  "how-we-work": "/#how-we-work",
   about: "/#about",
-  insights: "/#insights",
-  starter: "",
-  contact: "#contact",
+  stack: "",
+  faq: "/#faq",
+  contact: "",
 };
 
 export function Header() {
@@ -45,18 +44,14 @@ export function Header() {
   }, [pathname]);
 
   const isCurrent = (href: string) =>
-    isHome
-      ? section === href
-      : section === "#contact"
-        ? href === "#contact"
-        : href !== "/" && pathname.startsWith(href.replace("/#", "/"));
+    isHome ? section === href : pathname.startsWith(href.replace("/#", "/"));
 
   return (
     <>
       <header id="site-header" className={scrolled || !isHome ? "is-active" : ""}>
         <Logo />
         <nav aria-label="Main">
-          {navigation.map(({ label, href }) => (
+          {menu.map(({ label, href }) => (
             <Link
               key={label}
               href={href}
@@ -68,12 +63,12 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <DialogButton dialog="meet" className="btn btn-secondary hide-tablet">
-            Book a meeting
-          </DialogButton>
-          <a className="btn btn-primary" href="#contact">
-            Start a project
+          <a className="btn btn-secondary header-secondary" href="#contact">
+            Discuss your needs
           </a>
+          <DialogButton dialog="review" className="btn btn-primary">
+            Get your free review
+          </DialogButton>
         </div>
         <button
           type="button"

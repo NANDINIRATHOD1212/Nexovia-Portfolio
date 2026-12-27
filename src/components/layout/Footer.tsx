@@ -3,33 +3,27 @@ import { ArrowUp, Mail, Phone } from "lucide-react";
 import { PauseMotion } from "@/components/layout/PauseMotion";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Logo } from "@/components/ui/Logo";
-import { OrbitCanvas } from "@/components/ui/OrbitCanvas";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { services } from "@/content/services";
+import { serviceCategories } from "@/content/services";
 import { navigation, site } from "@/content/site";
 
-const footerLinks = navigation.filter(({ label }) => label !== "Industries");
 const socialLinks = (["linkedin", "instagram"] as const).filter((name) => site.social[name]);
 
 export function Footer() {
   return (
     <footer className="band">
-      <OrbitCanvas variant="footer" />
       <div className="footer-grid">
         <div>
           <Logo />
           <p>
-            A remote-first software company building AI solutions, websites, mobile apps and custom software
-            for startups and growing businesses.
+            We help growing businesses win customers, cut manual work and replace tools that no longer fit.
           </p>
-          <div className="availability">
-            <i></i>Remote-first. Open to clients worldwide.
-          </div>
+          <p>Based in India. Open to clients worldwide.</p>
         </div>
         <div>
           <h3>Quick links</h3>
           <ul>
-            {footerLinks.map(({ label, href }) => (
+            {navigation.map(({ label, href }) => (
               <li key={label}>
                 <Link href={href}>{label}</Link>
               </li>
@@ -37,13 +31,18 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3>Our services</h3>
+          <h3>Services</h3>
           <ul>
-            {services.map(({ slug, title }) => (
-              <li key={slug}>
-                <Link href={`/services/${slug}`}>{title}</Link>
+            {serviceCategories.map(({ id, name }) => (
+              <li key={id}>
+                <Link href={`/services#${id}`}>{name}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/services" className="font-semibold">
+                All services
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
@@ -79,16 +78,18 @@ export function Footer() {
         </div>
       </div>
       <p className="footer-tagline" data-reveal>
-        Engineering <span>Without Borders.</span>
+        Built Around <span>Your Business</span>
       </p>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Nexovia Technologies. All rights reserved.</span>
-        <Link href="/privacy-policy">Privacy Policy</Link>
-        <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-        <PauseMotion />
-        <a className="to-top" href="#top" aria-label="Back to top">
-          <ArrowUp className="icon" aria-hidden />
-        </a>
+        <p>© {new Date().getFullYear()} Nexovia Technologies. All rights reserved.</p>
+        <div>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <PauseMotion />
+          <a href="#top">
+            Back to top <ArrowUp className="icon" aria-hidden />
+          </a>
+        </div>
       </div>
     </footer>
   );

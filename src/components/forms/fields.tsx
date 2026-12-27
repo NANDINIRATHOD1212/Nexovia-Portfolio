@@ -30,8 +30,8 @@ export function Field({ kind, name, label, prefix = kind, error, wide, children,
         {label}
         {rule.required && (
           <span className="text-brand" aria-hidden>
-            {" "}
-            *
+            {/* A non-breaking space keeps the star beside the last word */}
+            {"\u00a0*"}
           </span>
         )}
       </label>

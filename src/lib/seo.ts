@@ -7,10 +7,12 @@ export function pageMetadata({
   title,
   description,
   path,
+  type = "website",
 }: {
   title: string;
   description: string;
   path: string;
+  type?: "website" | "article";
 }): Metadata {
   return {
     title,
@@ -21,7 +23,7 @@ export function pageMetadata({
       description,
       url: path,
       siteName: site.name,
-      type: "website",
+      type,
       images: ["/opengraph-image.png"],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
@@ -56,5 +58,15 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
     position: index + 1,
     name: item.name,
     item: `${site.url}${item.path}`,
+  })),
+});
+
+export const faqSchema = (items: { question: string; answer: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 });

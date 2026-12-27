@@ -3,14 +3,16 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { faqs } from "@/content/faq";
 
-export function FaqList() {
+type Props = { items?: { question: string; answer: string }[] };
+
+export function FaqList({ items = faqs }: Props) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div>
-      {faqs.map(({ question, answer }, index) => {
+    <div className="faq-list" data-reveal>
+      {items.map(({ question, answer }, index) => {
         const active = open === index;
         return (
-          <div className={`faq-item ${active ? "is-active" : ""}`} key={question} data-reveal>
+          <div className={`faq-item ${active ? "is-active" : ""}`} key={question}>
             <h3>
               <button
                 type="button"

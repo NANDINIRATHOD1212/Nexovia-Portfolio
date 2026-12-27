@@ -31,7 +31,9 @@ function MeetingFormFields() {
   const [days] = useState(upcomingDays);
   const [day, setDay] = useState(0);
   const [hour, setHour] = useState<number | null>(null);
-  const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || "local time").replace(/_/g, " ");
+  const zone = (Intl.DateTimeFormat().resolvedOptions().timeZone || "local time")
+    .replace(/_/g, " ")
+    .replace("Calcutta", "Kolkata");
   const clock = (value: number) =>
     format({ hour: "numeric", minute: "2-digit" }, new Date(2026, 0, 1, value));
   const time =

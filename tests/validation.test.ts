@@ -3,9 +3,10 @@ import { test } from "node:test";
 import { isRateLimited } from "../src/lib/rate-limit.ts";
 import { enquirySubject, formatEnquiry, validateEnquiry, validateField } from "../src/lib/validation.ts";
 
-test("project enquiry needs a name, email and goals", () => {
-  assert.deepEqual(Object.keys(validateEnquiry("project", {}).errors), ["name", "email", "goals"]);
-  assert.equal(validateEnquiry("project", { name: "Asha", email: "a@b.co", goals: "New site" }).valid, true);
+test("project enquiry needs a name, email, service and message", () => {
+  assert.deepEqual(Object.keys(validateEnquiry("project", {}).errors), ["name", "email", "service", "goals"]);
+  const minimal = { name: "Asha", email: "a@b.co", service: "Not sure yet", goals: "New site" };
+  assert.equal(validateEnquiry("project", minimal).valid, true);
 });
 
 test("invalid emails are rejected", () => {
@@ -26,6 +27,7 @@ test("long input is refused and unknown or non-text fields are ignored", () => {
   const { errors, values } = validateEnquiry("project", {
     name: "A",
     email: "a@b.co",
+    service: "Other",
     goals: "x".repeat(2001),
     company: { a: 1 },
     admin: "yes",

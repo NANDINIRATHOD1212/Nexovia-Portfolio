@@ -1,16 +1,33 @@
 import { ServiceExplorer } from "@/components/sections/ServiceExplorer";
+import { DialogButton } from "@/components/ui/DialogButton";
+import { PageHero } from "@/components/ui/PageHero";
 
-export function Services({ headingLevel: Heading = "h2" }: { headingLevel?: "h1" | "h2" }) {
+/** Full service directory on /services. The homepage uses ServicePillars. */
+export function Services() {
   return (
-    <section id="services" className="band tint">
-      <ServiceExplorer>
-        <p className="section-label">WHAT WE BUILD</p>
-        <Heading className="section-title">Software that solves real business problems.</Heading>
-        <p className="lead">
-          One team can design, build and support your whole product. Choose a service to see the problem it
-          solves and what you receive.
-        </p>
-      </ServiceExplorer>
-    </section>
+    <>
+      <PageHero
+        label="Our services"
+        title="Business problems, solved with the right technology"
+        back={{ href: "/", label: "Home" }}
+        intro={
+          <p>
+            Launch a product, win more enquiries, automate routine work, bring in AI or get your systems in
+            order. Come to us for one service or the whole project. We start with the problem and suggest the
+            simplest option that solves it.
+          </p>
+        }
+      >
+        <div className="button-row">
+          <a className="btn btn-light" href="#contact">
+            Discuss your needs
+          </a>
+          <DialogButton dialog="meet" className="btn btn-ghost">
+            Book a meeting
+          </DialogButton>
+        </div>
+      </PageHero>
+      <ServiceExplorer />
+    </>
   );
 }

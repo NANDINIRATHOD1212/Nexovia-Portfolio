@@ -1,68 +1,65 @@
 #stack {
   background-color: var(--ink);
 }
-#stack .section-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 18px 64px;
-  align-items: end;
-  margin-bottom: clamp(32px, 4vw, 56px);
+#stack .section-label {
+  color: var(--sky);
 }
 .stack-row {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 8px 24px;
-  padding: 22px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--nline);
-  align-items: center;
+}
+.stack-row:last-child {
+  border-bottom: 1px solid var(--nline);
 }
 .stack-row h3 {
-  font-size: 20px;
+  font-size: var(--text-lg);
 }
+/* Plain logo and name: these are not links, so they should not look like buttons */
 .stack-row ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-top: 14px;
 }
 .stack-row li {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 12px 18px 12px 14px;
-  border-radius: 14px;
-  background: #13264f;
-  font-weight: 500;
-  font-size: 16px;
-  transition:
-    background 0.25s,
-    transform 0.35s var(--ease);
+  gap: 10px;
+  color: var(--wash);
+  font-size: var(--text-md);
+  line-height: 1.4;
 }
-.stack-row li svg {
-  width: 24px;
-  height: 24px;
+.stack-row svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
   fill: var(--sky);
-  transition: fill 0.25s;
 }
-.stack-row:hover li {
-  background: #1a3165;
+#stack > .note {
+  margin-top: 20px;
+  color: var(--on-ink);
 }
-.stack-row li:hover {
-  background: var(--blue);
-  transform: translateY(-3px);
-}
-.stack-row li:hover svg {
-  fill: #fff;
-}
-@media (max-width: 860px) {
-  #stack .section-head,
+@media (min-width: 700px) {
   .stack-row {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
   }
-  .stack-row li {
-    padding: 10px 14px 10px 11px;
-    font-size: 15px;
+  .stack-row ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
   }
+}
+@media (min-width: 981px) {
   .stack-row {
-    gap: 14px;
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .stack-row ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1101px) {
+  .stack-row {
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 }

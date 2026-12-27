@@ -25,16 +25,3 @@ export const usePrefersReducedMotion = () =>
     () => window.matchMedia(query).matches,
     () => false,
   );
-
-const everyTenSeconds = (notify: () => void) => {
-  const timer = setInterval(notify, 10_000);
-  return () => clearInterval(timer);
-};
-
-/** Minutes since 1970, or null on the server, so server and browser markup always match. */
-export const useCurrentMinute = () =>
-  useSyncExternalStore(
-    everyTenSeconds,
-    () => Math.floor(Date.now() / 60_000),
-    () => null,
-  );

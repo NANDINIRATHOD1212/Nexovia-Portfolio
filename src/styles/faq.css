@@ -1,64 +1,75 @@
 #faq {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
-  gap: clamp(32px, 6vw, 100px);
+  gap: 32px;
   align-items: start;
 }
-#faq .sticky-column {
-  position: sticky;
-  top: 100px;
+#faq .lead {
+  margin-top: 16px;
 }
-#faq .sticky-column p {
-  margin: 18px 0 24px;
-}
-.faq-item {
+/* One card holding every question */
+.faq-list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   background: #fff;
-  border-radius: 18px;
-  margin-bottom: 10px;
-  transition: box-shadow 0.3s;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
-.faq-item.is-active {
-  box-shadow: 0 22px 44px -32px #0b1b3f80;
+.faq-item + .faq-item {
+  border-top: 1px solid var(--line);
 }
 .faq-item h3 button {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 19px 22px;
+  min-height: 56px;
+  padding: 16px 18px;
   font:
-    600 17.5px/1.35 var(--font-sora),
+    600 var(--text-base)/1.4 var(--font-sora),
     sans-serif;
   letter-spacing: -0.015em;
-  min-height: 60px;
+  text-align: left;
+  transition: color 0.2s;
+}
+.faq-item h3 button:hover,
+.faq-item.is-active h3 button {
+  color: var(--blue);
+}
+.faq-item h3 button:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-card);
 }
 .faq-item h3 .icon {
-  width: 34px;
-  height: 34px;
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--wash);
+  width: 20px;
+  height: 20px;
   color: var(--blue);
-  transition: 0.35s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 .faq-item.is-active h3 .icon {
-  transform: rotate(135deg);
-  background: var(--blue);
-  color: #fff;
+  transform: rotate(45deg);
 }
 .faq-item p {
-  padding: 0 64px 22px 22px;
-  color: #43527a;
+  max-width: 68ch;
+  padding: 0 18px 20px;
+  color: var(--slate);
 }
-@media (max-width: 900px) {
-  #faq {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #faq .sticky-column {
-    position: static;
+@media (min-width: 600px) {
+  .faq-item h3 button {
+    padding: 16px 28px;
+    font-size: var(--text-lg);
   }
   .faq-item p {
-    padding-right: 22px;
+    padding: 0 64px 24px 28px;
+  }
+}
+@media (min-width: 981px) {
+  #faq {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    gap: clamp(40px, 5vw, 80px);
+  }
+  #faq .sticky-column {
+    position: sticky;
+    top: 100px;
   }
 }

@@ -9,12 +9,12 @@ import { ReviewForm } from "@/components/forms/ReviewForm";
 const copy: Record<DialogName, { title: string; intro: string }> = {
   meet: {
     title: "Book a meeting",
-    intro: "A free first conversation about your project. Choose a time that suits you.",
+    intro: "A free first conversation about what your business needs. Choose a time that suits you.",
   },
   review: {
     title: "Get your free app or website review",
     intro:
-      "A developer spends about 30 minutes on your product, then records a short video covering three problems and how to fix them. No obligation to hire us.",
+      "A developer spends about 30 minutes on your website or app, then records a short video covering three problems and how to fix them. No obligation to hire us.",
   },
 };
 

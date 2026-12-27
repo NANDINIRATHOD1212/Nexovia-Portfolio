@@ -1,82 +1,88 @@
-"use client";
-import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, Plus } from "lucide-react";
-import { Scene } from "@/components/scenes";
-import { services } from "@/content/services";
-import { usePrefersReducedMotion } from "@/lib/hooks";
+import { ArrowRight } from "lucide-react";
+import { categoryIcons } from "@/components/ui/categoryIcons";
+import { commonNeeds, getService, serviceCategories } from "@/content/services";
 
-/** Split layout: heading and animated illustration on the left, selectable services on the right. */
-export function ServiceExplorer({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState<number | null>(0);
-  const [shown, setShown] = useState(0);
-  const calm = usePrefersReducedMotion();
-
-  const toggle = (index: number) => {
-    setOpen(open === index ? null : index);
-    setShown(index);
-  };
-
+/** Directory of every service: jump links, one block per category, then a guide for unsure visitors. */
+export function ServiceExplorer() {
   return (
     <>
-      <div className="sticky-column">
-        {children}
-        <div className="scene-frame">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <m.div
-              key={shown}
-              initial={calm ? false : { opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.5, ease: [0.2, 0.75, 0.2, 1] }}
-            >
-              <Scene name={services[shown].scene} />
-            </m.div>
-          </AnimatePresence>
-        </div>
-      </div>
-      <div>
-        {services.map(({ slug, title, scene, description, receives, capabilities }, index) => {
-          const active = open === index;
-          return (
-            <div className={`offer ${active ? "is-active" : ""}`} key={slug} data-reveal>
-              <h3>
-                <button
-                  type="button"
-                  aria-expanded={active}
-                  aria-controls={`service-${slug}`}
-                  onClick={() => toggle(index)}
-                >
-                  <small aria-hidden>{String(index + 1).padStart(2, "0")}</small>
-                  <span>{title}</span>
-                  <Plus className="icon" aria-hidden />
-                </button>
-              </h3>
-              <div className="collapse-panel" id={`service-${slug}`}>
-                <div>
-                  <div className="offer-body">
-                    {shown === index && <Scene name={scene} />}
-                    <p>{description}</p>
-                    <p className="mt-3">
-                      <b>You receive:</b> {receives}
-                    </p>
-                    <ul className="chips">
-                      {capabilities.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <Link className="text-link" href={`/services/${slug}`}>
-                      Explore service<span className="visually-hidden">: {title}</span>{" "}
-                      <ArrowRight className="icon" aria-hidden />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+      <nav className="category-nav band" aria-label="Service categories">
+        <ul>
+          {serviceCategories.map(({ id, name, services }) => {
+            const Icon = categoryIcons[id];
+            return (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <Icon className="icon" aria-hidden />
+                  <span>{name}</span>
+                  <small>
+                    {services.length}
+                    <span className="visually-hidden"> services</span>
+                  </small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      {serviceCategories.map(({ id, name, headline, description, services }, index) => (
+        <section className={`band service-category ${index % 2 ? "" : "tint"}`} id={id} key={id}>
+          <div className="category-head">
+            <div>
+              <p className="section-label">{name.toUpperCase()}</p>
+              <h2>{headline}</h2>
             </div>
-          );
-        })}
-      </div>
+            <p className="lead">{description}</p>
+          </div>
+          <ul className="service-cards">
+            {services.map(({ slug, title, summary, rightIf }) => (
+              <li key={slug}>
+                <h3>
+                  <Link href={`/services/${slug}`} prefetch={false}>
+                    {/* A word joiner stops names such as Low-Code splitting at the hyphen */}
+                    {title.replace(/-/g, "-\u2060")}
+                    <ArrowRight className="icon" aria-hidden />
+                  </Link>
+                </h3>
+                <p>{summary}</p>
+                <p className="right-if">
+                  <b>Right for you if</b> {rightIf}.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section className="band tint" id="find-a-service">
+        <div className="section-head">
+          <p className="section-label">NOT SURE WHERE TO START?</p>
+          <h2>Start with what you need</h2>
+          <p className="lead">
+            You don’t need to know the name of the service. Find the closest match below, or{" "}
+            <a className="inline-link" href="#contact">
+              describe the problem
+            </a>{" "}
+            and we’ll suggest a first step.
+          </p>
+        </div>
+        <ul className="need-list">
+          {commonNeeds.map(({ need, slugs }) => (
+            <li key={need}>
+              <h3>{need}</h3>
+              <ul>
+                {slugs.map((slug) => (
+                  <li key={slug}>
+                    <Link href={`/services/${slug}`} prefetch={false}>
+                      {getService(slug)?.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

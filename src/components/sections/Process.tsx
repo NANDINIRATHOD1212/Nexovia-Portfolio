@@ -1,45 +1,43 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { ArrowRight, Check } from "lucide-react";
 import { processStages } from "@/content/process";
-import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const LINE_PROGRESS = [0.05, 0.3, 0.55, 1];
-
-/** Timeline that fills in as it scrolls into view. Pointing at a stage moves the marker. */
+/** How we work: four numbered stages, each ending with what the client receives. */
 export function Process() {
-  const list = useRef<HTMLOListElement>(null);
-  const visible = useInView(list, { once: true, amount: 0.5 });
-  const calm = usePrefersReducedMotion();
-  const [stage, setStage] = useState(0);
-  const current = calm ? processStages.length - 1 : stage;
-
-  useEffect(() => {
-    if (!visible) return;
-    const timers = [1, 2, 3].map((index) => setTimeout(() => setStage(index), index * 650));
-    return () => timers.forEach(clearTimeout);
-  }, [visible]);
-
   return (
-    <section id="process" className="band tint">
-      <h2 data-reveal>From first conversation to launch.</h2>
-      <ol className="timeline" ref={list} style={{ "--p": LINE_PROGRESS[current] } as React.CSSProperties}>
+    <section id="how-we-work" className="band tint">
+      <div className="section-head">
+        <p className="section-label">HOW WE WORK</p>
+        <h2>From problem to working solution, one clear step at a time</h2>
+        <p className="lead">
+          You deal directly with the people doing the work, and nothing moves forward until you approve it.
+        </p>
+      </div>
+      <ol className="stages" data-reveal>
         {processStages.map(({ title, description, output }, index) => (
-          <li
-            key={title}
-            className={`${index <= current ? "is-complete" : ""} ${index === current ? "is-current" : ""}`}
-            onMouseEnter={() => setStage(index)}
-          >
-            <b aria-hidden>0{index + 1}</b>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <dl>
-              <dt>You receive</dt>
-              <dd>{output}</dd>
-            </dl>
+          <li key={title}>
+            <span className="stage-number" aria-hidden>
+              {index + 1}
+            </span>
+            <div className="stage-text">
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+            <div className="stage-output">
+              <p>You get</p>
+              <p>
+                <Check className="icon" aria-hidden />
+                {output}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
+      <div className="process-end">
+        <p>Not sure what you need yet? Describe the problem and we’ll suggest where to start.</p>
+        <a className="btn btn-primary" href="#contact">
+          Discuss your needs <ArrowRight className="icon" aria-hidden />
+        </a>
+      </div>
     </section>
   );
 }

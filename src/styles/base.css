@@ -12,6 +12,36 @@
   --nline: #22345f;
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   --err: #b4232c;
+  /* Borders of controls, form fields, soft text on navy */
+  --line-strong: #c6d3f5;
+  --field: #f8faff;
+  --on-ink: #c3d0f0;
+
+  /* Type scale: small text, body, then headings */
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 17px;
+  --text-lead: clamp(17px, 1.25vw, 18px);
+  --h-sm: 18px;
+  --h-md: 20px;
+  --h-lg: 24px;
+  --h-xl: clamp(24px, 2.1vw, 30px);
+  --h-section: clamp(28px, 2vw + 20px, 46px);
+  --h-page: clamp(32px, 2.2vw + 23px, 52px);
+
+  /* Spacing: around sections, and between a section heading and its content */
+  --gutter: max(20px, calc((100vw - 1280px) / 2), 4.5vw);
+  --space-section: clamp(48px, 5.6vw, 80px);
+  --space-head: clamp(24px, 2.8vw, 40px);
+
+  /* Shape and depth. Cards sit on the page; raised items float above it. */
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-tag: 6px;
+  --shadow-card: 0 18px 40px -30px #0b1b3f66;
+  --shadow-raised: 0 32px 64px -28px #0b1b3f80;
 }
 * {
   box-sizing: border-box;
@@ -26,7 +56,7 @@ body {
   background: #fff;
   color: var(--ink);
   font:
-    400 16.5px/1.6 var(--font-inter),
+    400 var(--text-base)/1.6 var(--font-inter),
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -45,15 +75,23 @@ h4 {
 }
 h2,
 .section-title {
-  font-size: clamp(31px, 4.1vw, 54px);
+  font-size: var(--h-section);
+  line-height: 1.12;
 }
-h3 {
-  font-size: 21px;
+h3,
+h4 {
+  font-size: var(--h-md);
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
+h4 {
+  font-size: var(--text-base);
+}
 p {
   margin: 0;
+}
+p,
+li {
   text-wrap: pretty;
 }
 ul,
@@ -100,14 +138,18 @@ svg {
 :focus-visible {
   outline: 3px solid var(--sky);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
 }
 .band {
-  padding: clamp(72px, 9vw, 136px) max(20px, calc((100vw - 1280px) / 2), 4.5vw);
+  padding: var(--space-section) var(--gutter);
+}
+/* Two white sections in a row share one gap instead of doubling it */
+.band:not(.tint, .navy, .rescue, .page-hero) + :is(#about, #contact) {
+  padding-top: 0;
 }
 .lead {
   color: var(--slate);
-  font-size: clamp(17px, 1.3vw, 19px);
+  font-size: var(--text-lead);
   max-width: 60ch;
 }
 .tint {
@@ -118,7 +160,7 @@ svg {
   color: #fff;
 }
 .navy .lead {
-  color: #b7c5e8;
+  color: var(--on-ink);
 }
 .btn {
   display: inline-flex;
@@ -129,7 +171,7 @@ svg {
   padding: 12px 24px;
   border-radius: 99px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.2;
   transition:
     background 0.25s,
@@ -155,7 +197,7 @@ svg {
   background: var(--deep);
 }
 .btn-secondary {
-  border: 1.5px solid #c6d3f5;
+  border: 1.5px solid var(--line-strong);
   background: #fff;
   color: var(--ink);
 }
@@ -182,6 +224,12 @@ svg {
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+}
+/* Phones: main buttons fill the width in every section */
+@media (max-width: 599px) {
+  :is(.button-row, .process-end, .rescue, #about) .btn {
+    width: 100%;
+  }
 }
 .text-link {
   font-weight: 600;
@@ -212,7 +260,7 @@ svg {
   animation-play-state: paused !important;
 }
 .note {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--slate);
 }
 [hidden] {
@@ -225,7 +273,7 @@ svg {
   z-index: 99;
   background: #fff;
   padding: 12px 18px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .skip-link:focus {
   top: 12px;

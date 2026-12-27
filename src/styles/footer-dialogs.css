@@ -1,131 +1,122 @@
 footer {
   background: var(--ink);
   color: #fff;
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  padding-bottom: 0 !important;
 }
-footer canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+footer.band {
+  padding-bottom: 0;
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr) minmax(0, 1.05fr) minmax(0, 1.2fr);
-  gap: 44px 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 20px;
 }
-.footer-grid .logo svg {
-  width: 60px;
-  height: 60px;
-}
-.footer-grid .logo b {
-  font-size: 30px;
+.footer-grid > div:first-child {
+  grid-column: 1 / -1;
 }
 .footer-grid .logo small {
   color: var(--sky);
-  font-size: 12px;
 }
 .footer-grid p {
-  color: #b7c5e8;
   max-width: 38ch;
-  margin-top: 22px;
+  margin-top: 18px;
+  color: var(--on-ink);
 }
-footer h3 {
+.footer-grid p + p {
+  margin-top: 10px;
+  font-size: var(--text-md);
+}
+.footer-grid h3 {
+  margin: 8px 0 10px;
   font:
-    600 15px/1 var(--font-inter),
+    600 var(--text-md)/1.2 var(--font-inter),
     sans-serif;
   letter-spacing: 0;
   color: var(--sky);
-  margin: 8px 0 16px;
 }
-footer li a,
-footer li button {
+.footer-grid li a {
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  padding: 7px 0;
-  font-weight: 500;
   min-height: 44px;
-  transition:
-    color 0.2s,
-    transform 0.3s var(--ease);
-  overflow-wrap: anywhere;
-}
-footer li :is(a, button):hover {
-  color: var(--sky);
-  transform: translateX(4px);
-}
-.availability {
-  display: inline-flex;
-  gap: 11px;
-  align-items: center;
-  margin-top: 26px;
+  padding: 6px 0;
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--text-md);
+  line-height: 1.4;
+  transition: color 0.2s;
 }
-.availability i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--sky);
-  box-shadow: 0 0 0 5px #9dbbff33;
+.footer-grid li a:hover,
+.footer-bottom :is(a, button):hover {
+  color: var(--sky);
 }
 .footer-tagline {
+  margin: clamp(32px, 3.4vw, 48px) 0 clamp(20px, 2.4vw, 32px);
   font:
-    700 clamp(36px, 9.2vw, 152px)/0.98 var(--font-sora),
+    600 var(--h-page)/1.1 var(--font-sora),
     sans-serif;
-  letter-spacing: -0.055em;
-  margin: clamp(60px, 9vw, 130px) 0 clamp(30px, 4vw, 56px);
-  color: #fff;
+  letter-spacing: -0.035em;
 }
 .footer-tagline span {
-  display: block;
+  display: inline-block;
   color: var(--sky);
 }
+/* Room at the end keeps the floating WhatsApp button off the links */
 .footer-bottom {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  align-items: center;
+  flex-direction: column-reverse;
+  gap: 4px 28px;
+  padding: 14px 0 24px;
   border-top: 1px solid var(--nline);
-  padding: 20px 76px 24px 0;
-  font-size: 15px;
-  color: #b7c5e8;
+  color: var(--on-ink);
+  font-size: var(--text-sm);
 }
-.footer-bottom button {
-  min-height: 44px;
+.footer-bottom > * {
+  padding-right: 76px;
 }
-.footer-bottom button:hover {
-  color: #fff;
-}
-.footer-bottom a {
-  min-height: 44px;
+.footer-bottom div {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.footer-bottom :is(a, button) {
+  display: inline-flex;
+  gap: 6px;
   align-items: center;
-  justify-content: center;
+  min-height: 44px;
+  transition: color 0.2s;
 }
-.footer-bottom a:hover {
-  color: #fff;
+@media (min-width: 700px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(max-content, 1fr);
+  }
 }
-.footer-bottom span {
-  margin-right: auto;
+@media (min-width: 981px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.65fr) minmax(0, 1.1fr) minmax(max-content, 1.1fr);
+    gap: 32px clamp(24px, 3vw, 48px);
+  }
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+  }
+  .footer-bottom > p {
+    padding-right: 0;
+  }
 }
-.to-top {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--blue);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  transition: 0.3s var(--ease);
+/* With a mouse the links can sit closer together; touch screens keep 44px rows */
+@media (min-width: 981px) and (pointer: fine) {
+  .footer-grid li a {
+    min-height: 36px;
+  }
 }
-.to-top:hover {
-  transform: translateY(-5px);
+@media (max-width: 699px) {
+  .footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
 }
 #whatsapp-button {
   position: fixed;
@@ -142,7 +133,10 @@ footer li :is(a, button):hover {
   box-shadow:
     0 0 0 3px #fff,
     0 14px 30px -8px #0b1b3f99;
-  transition: transform 0.3s var(--ease);
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    transform 0.3s var(--ease);
 }
 #whatsapp-button:hover {
   transform: scale(1.08);
@@ -151,46 +145,18 @@ footer li :is(a, button):hover {
   opacity: 0;
   visibility: hidden;
 }
-#whatsapp-button {
-  transition:
-    opacity 0.3s,
-    visibility 0.3s,
-    transform 0.3s var(--ease);
-}
 #whatsapp-button .icon {
   width: 27px;
   height: 27px;
 }
-@media (max-width: 1000px) {
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footer-grid > div:first-child {
-    grid-column: 1/-1;
-  }
-}
-@media (max-width: 560px) {
-  .footer-grid {
-    gap: 30px 18px;
-  }
-  .footer-grid > div:last-child {
-    grid-column: 1/-1;
-  }
-  .footer-bottom span {
-    width: 100%;
-  }
-  .footer-tagline {
-    font-size: 10vw;
-  }
-}
 dialog {
   border: 0;
-  border-radius: 26px;
+  border-radius: var(--radius-card);
   padding: 0;
   width: min(680px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   color: var(--ink);
-  box-shadow: 0 50px 120px -30px #061542;
+  box-shadow: var(--shadow-raised);
 }
 dialog::backdrop {
   background: #0b1b3fb8;
@@ -205,18 +171,19 @@ dialog[open] {
   }
 }
 dialog .dialog-head {
-  background: var(--blue);
+  background: var(--ink);
   color: #fff;
   padding: 26px 84px 24px 30px;
   position: relative;
 }
 dialog .dialog-head h2 {
-  font-size: 29px;
+  font-size: var(--h-lg);
+  line-height: 1.25;
 }
 dialog .dialog-head p {
   margin-top: 8px;
-  color: #e1e9ff;
-  font-size: 16px;
+  color: var(--on-ink);
+  font-size: var(--text-base);
 }
 dialog .close-button {
   position: absolute;
@@ -236,7 +203,7 @@ dialog .form-result {
 dialog .dialog-note {
   background: var(--wash);
   padding: 12px 30px;
-  font-size: 14.5px;
+  font-size: var(--text-sm);
 }
 .day-picker {
   display: grid;
@@ -267,19 +234,19 @@ dialog .dialog-note {
 .time-picker span {
   display: block;
   text-align: center;
-  border: 1.5px solid #cbd6f0;
-  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-control);
   padding: 10px 4px;
   font-weight: 600;
-  font-size: 15px;
-  line-height: 1.35;
+  font-size: var(--text-md);
+  line-height: 1.4;
   transition: 0.2s;
 }
 .day-picker small {
   display: block;
   font-weight: 500;
   color: var(--slate);
-  font-size: 13.5px;
+  font-size: var(--text-sm);
 }
 .time-picker {
   display: grid;
@@ -299,12 +266,9 @@ dialog .dialog-note {
 .time-picker input:focus-visible + span {
   outline: 3px solid var(--sky);
 }
-@media (max-width: 560px) {
+@media (max-width: 599px) {
   dialog .dialog-head {
     padding: 22px 72px 20px 20px;
-  }
-  dialog .dialog-head h2 {
-    font-size: 24px;
   }
   dialog form,
   dialog .form-result {

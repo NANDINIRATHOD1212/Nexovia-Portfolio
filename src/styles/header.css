@@ -5,12 +5,12 @@
   height: 76px;
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 32px);
-  padding: 0 max(20px, calc((100vw - 1360px) / 2), 3vw);
+  gap: clamp(12px, 2vw, 32px);
+  /* Same side margins as .band, so the header lines up with the page content */
+  padding: 0 var(--gutter);
   transition:
     background 0.3s,
-    box-shadow 0.3s,
-    height 0.3s var(--ease);
+    box-shadow 0.3s;
   background: #ffffff00;
 }
 #site-header.is-active {
@@ -18,13 +18,13 @@
   box-shadow:
     0 1px 0 var(--line),
     0 14px 34px -26px #0b1b3f66;
-  height: 66px;
 }
 .logo {
   display: flex;
   align-items: center;
   gap: 11px;
   flex: none;
+  min-height: 44px;
 }
 .logo svg {
   width: 42px;
@@ -48,16 +48,16 @@
 }
 #site-header nav {
   display: flex;
-  gap: clamp(2px, 0.5vw, 8px);
+  gap: clamp(2px, 0.9vw, 14px);
   margin: auto;
 }
 #site-header nav a {
   position: relative;
   padding: 11px 10px;
-  font-size: 15px;
+  font-size: var(--text-md);
   font-weight: 500;
   white-space: nowrap;
-  color: #33436b;
+  color: var(--ink);
   transition: color 0.2s;
 }
 #site-header nav a::after {
@@ -87,7 +87,7 @@
 .header-actions .btn {
   min-height: 44px;
   padding: 9px 17px;
-  font-size: 15px;
+  font-size: var(--text-md);
   white-space: nowrap;
 }
 #menu-button {
@@ -95,8 +95,9 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
+  border: 1.5px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
   place-items: center;
   margin-left: auto;
 }
@@ -104,16 +105,27 @@
   width: 22px;
   height: 22px;
 }
+#menu-button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: #0b1b3f80;
+}
 #mobile-menu {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: var(--blue);
+  background: var(--ink);
   color: #fff;
-  padding: 14px 20px 28px;
+  padding: 14px 20px max(24px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   overflow: auto;
+  overscroll-behavior: contain;
 }
 #mobile-menu > div:first-child {
   display: flex;
@@ -121,7 +133,7 @@
   align-items: center;
 }
 #mobile-menu .logo small {
-  color: #d5e0ff;
+  color: var(--on-ink);
 }
 #mobile-menu .close-button {
   width: 48px;
@@ -129,35 +141,44 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
-  color: var(--blue);
+  border: 1.5px solid #ffffff59;
+}
+#mobile-menu .close-button:hover {
+  background: #ffffff1f;
 }
 #mobile-menu nav {
-  margin: auto 0;
-  padding: 20px 0;
+  padding: 28px 0 32px;
 }
 #mobile-menu nav a {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 62px;
   font:
-    600 clamp(25px, 7.4vw, 34px)/1.1 var(--font-sora),
+    600 23px/1.2 var(--font-sora),
     sans-serif;
-  letter-spacing: -0.025em;
-  padding: 12px 0;
-  border-bottom: 1px solid #ffffff2e;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--nline);
 }
 #mobile-menu nav .icon {
   width: 20px;
   height: 20px;
   color: var(--sky);
 }
-#mobile-menu .button-row .btn {
-  flex: 1;
+#mobile-menu .button-row {
+  margin-top: auto;
 }
-@media (max-width: 1200px) {
-  #site-header nav,
-  .header-actions .hide-tablet {
+#mobile-menu .button-row .btn {
+  width: 100%;
+}
+/* The second button needs more room than the menu itself */
+@media (max-width: 1180px) {
+  .header-secondary {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  #site-header nav {
     display: none;
   }
   .header-actions {
@@ -166,6 +187,14 @@
   #menu-button {
     display: grid;
     margin: 0;
+  }
+}
+/* From large phones up, the menu is a side panel instead of a full screen */
+@media (min-width: 600px) {
+  #mobile-menu {
+    left: auto;
+    width: 400px;
+    padding-inline: 32px;
   }
 }
 @media (max-width: 480px) {

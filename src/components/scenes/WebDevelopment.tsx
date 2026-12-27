@@ -42,15 +42,20 @@ export function WebDevelopmentScene() {
         />
       </g>
       <g className="bob bob-reverse">
-        <rect x="330" y="186" width="120" height="100" rx="14" fill="#0B1B3F" />
-        <text x="346" y="214" fill="#9DBBFF" fontSize="14" fontWeight="600">
-          &lt;section&gt;
+        <rect x="312" y="206" width="146" height="62" rx="10" fill="#0B1B3F" />
+        <circle cx="336" cy="237" r="12" fill="#1F4FE0" />
+        <path
+          d="M330.5 237l4 4 7-8"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="356" y="234" fill="#fff" fontSize="13" fontWeight="600">
+          New enquiry
         </text>
-        <rect x="358" y="226" width="70" height="8" rx="4" fill="#4C65A6" />
-        <rect x="358" y="242" width="50" height="8" rx="4" fill="#4C65A6" />
-        <text x="346" y="270" fill="#9DBBFF" fontSize="14" fontWeight="600">
-          &lt;/section&gt;
-        </text>
+        <rect x="356" y="243" width="66" height="7" rx="3.5" fill="#4C65A6" />
       </g>
     </>
   );

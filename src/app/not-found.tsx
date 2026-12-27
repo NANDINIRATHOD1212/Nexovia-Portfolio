@@ -16,7 +16,7 @@ export default function NotFound() {
           Go to the homepage
         </Link>
         <Link className="btn btn-ghost" href="/services">
-          See our services
+          See how we can help
         </Link>
       </div>
     </PageHero>

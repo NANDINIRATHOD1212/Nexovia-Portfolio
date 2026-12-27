@@ -57,7 +57,7 @@ export function ReviewForm() {
         <FormResult
           sent={status === "sent"}
           title="We have your review request."
-          text="A developer will spend about 30 minutes on your product and record a short video covering three problems and how to fix them. We will email it to you."
+          text="A developer will spend about 30 minutes on your website or app and record a short video covering three problems and how to fix them. We will email it to you."
           message={message}
           againLabel="Request another review"
           onReset={reset}

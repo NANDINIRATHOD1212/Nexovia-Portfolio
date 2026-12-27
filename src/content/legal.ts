@@ -1,4 +1,5 @@
 import type { ContentBlock } from "./insights";
+import { site } from "./site";
 
 /** Have a legal professional review both documents, then set legalReviewed to true in site.ts. */
 export const privacyPolicy: ContentBlock[] = [
@@ -26,7 +27,7 @@ export const privacyPolicy: ContentBlock[] = [
   },
   { heading: "Your choices" },
   {
-    text: "You can ask to see, correct or delete your details at any time by writing to teams.nexovia@gmail.com.",
+    text: `You can ask to see, correct or delete your details at any time by writing to ${site.email}.`,
   },
 ];
 
@@ -48,5 +49,5 @@ export const terms: ContentBlock[] = [
     text: "Third-party names and logos belong to their respective owners and identify technologies we work with.",
   },
   { heading: "Contact" },
-  { text: "Questions about these terms: teams.nexovia@gmail.com." },
+  { text: `Questions about these terms: ${site.email}.` },
 ];

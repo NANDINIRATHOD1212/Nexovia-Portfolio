@@ -5,9 +5,11 @@ import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { DialogButton } from "@/components/ui/DialogButton";
 import { Logo } from "@/components/ui/Logo";
-import { navigation } from "@/content/site";
+import { menu } from "@/content/site";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
+/** Matches the width in header.css where the full navigation appears */
+const desktop = "(min-width: 981px)";
 const ease = [0.2, 0.75, 0.2, 1] as const;
 const closed = { clipPath: "circle(0px at calc(100% - 44px) 38px)" };
 const opened = { clipPath: "circle(150% at calc(100% - 44px) 38px)" };
@@ -22,15 +24,18 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     const background = document.querySelectorAll<HTMLElement>(
       "#site-header, #main, footer, #whatsapp-shortcut",
     );
+    const wide = window.matchMedia(desktop);
     const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     background.forEach((element) => (element.inert = true));
     document.body.style.overflow = "hidden";
     panel.current?.querySelector<HTMLElement>(".close-button")?.focus();
     window.addEventListener("keydown", onKeyDown);
+    wide.addEventListener("change", onClose);
     return () => {
       background.forEach((element) => (element.inert = false));
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", onClose);
       button?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
@@ -39,6 +44,19 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     <AnimatePresence>
       {open && (
         <m.div
+          key="backdrop"
+          className="menu-backdrop"
+          aria-hidden
+          onClick={onClose}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: calm ? 0 : 0.3 }}
+        />
+      )}
+      {open && (
+        <m.div
+          key="menu"
           ref={panel}
           id="mobile-menu"
           role="dialog"
@@ -56,7 +74,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </button>
           </div>
           <nav aria-label="Mobile">
-            {navigation.map(({ label, href }, index) => (
+            {menu.map(({ label, href }, index) => (
               <m.div
                 key={label}
                 initial={calm ? false : { opacity: 0, y: 22 }}
@@ -71,11 +89,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             ))}
           </nav>
           <div className="button-row">
-            <DialogButton dialog="meet" className="btn btn-light" onOpen={onClose}>
-              Book a meeting
+            <DialogButton dialog="review" className="btn btn-primary" onOpen={onClose}>
+              Get your free review
             </DialogButton>
             <a className="btn btn-ghost" href="#contact" onClick={onClose}>
-              Start a project
+              Discuss your needs
             </a>
           </div>
         </m.div>

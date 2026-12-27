@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { ReviewForm } from "@/components/forms/ReviewForm";
 import { AuditPreview } from "@/components/sections/AuditPreview";
 import { RescueSteps } from "@/components/sections/Rescue";
@@ -7,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Free Website and App Review",
   description:
-    "Send us your website or app. A developer records a short video showing three problems and how to fix them. Free, with no obligation.",
+    "Send us your website or app. A developer records a short video showing three problems that could be costing you customers, and how to fix them. Free, with no obligation.",
   path: "/free-review",
 });
 
@@ -16,36 +17,52 @@ export default function FreeReviewPage() {
   return (
     <>
       <PageHero
-        title="Get your free app or website review"
+        label="FREE REVIEW"
+        title="Find out what your website or app could do better"
         intro={
           <p>
-            A developer spends about 30 minutes on your product, then records a short video covering three
-            problems and how to fix them. No obligation to hire us.
+            A developer spends about 30 minutes on your website or app, then records a short video covering
+            three problems that could be costing you customers, and how to fix them. It is free, with no
+            obligation to hire us.
           </p>
         }
         back={{ href: "/", label: "Home" }}
       />
       <section className="band">
         <div className="panel-page">
-          <div>
-            <h2 className="mb-4 text-[28px]">What to send us</h2>
+          <div className="panel-intro">
+            <h2>What to send us</h2>
             <p className="lead">
-              A link to your website or app, and the problem that bothers you most. The clearer the problem,
-              the more useful the review.
+              A link to your website or app, and the problem that bothers you most. For example: people visit
+              but don’t enquire, or they leave before paying.
             </p>
             <p className="lead mt-4">
               You keep the video. Use it with any team you like, or ask us for a written quote.
             </p>
           </div>
-          <div className="panel">
+          <div className="panel" id="request">
+            <h2 className="panel-title">Request your review</h2>
             <ReviewForm />
           </div>
         </div>
       </section>
-      <section id="approach" className="band">
-        <h2 className="mb-10">What a review covers</h2>
+      <section id="review" className="band rescue">
+        <div className="section-head">
+          <p className="section-label">WHAT TO EXPECT</p>
+          <h2>What a review covers</h2>
+          <p className="lead">
+            Four areas, explained in plain language. This example uses an invented shop to show what we look
+            for.
+          </p>
+        </div>
         <AuditPreview />
         <RescueSteps />
+        <div className="rescue-end">
+          <p>The video is yours to keep. Use it with any team you like.</p>
+          <a href="#request" className="btn btn-light">
+            Request your free review <ArrowRight className="icon" aria-hidden />
+          </a>
+        </div>
       </section>
     </>
   );

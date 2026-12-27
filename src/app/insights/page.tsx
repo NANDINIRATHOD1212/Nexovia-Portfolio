@@ -2,12 +2,12 @@ import { Insights } from "@/components/sections/Insights";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Insights: Practical Software Guides",
+  title: "Insights: Software, App and AI Decisions",
   description:
-    "Short guides on fixing or rebuilding an app, native or cross-platform development, and when a workflow needs an AI agent.",
+    "Practical guides for owners, founders and product teams: fix or rebuild software, native or cross-platform apps, and workflow automation or AI agents.",
   path: "/insights",
 });
 
 export default function InsightsPage() {
-  return <Insights headingLevel="h1" />;
+  return <Insights />;
 }

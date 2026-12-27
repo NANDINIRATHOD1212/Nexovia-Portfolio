@@ -36,12 +36,17 @@ export const enquiryFields: Record<EnquiryKind, Record<string, FieldRule>> = {
     industry: { label: "Industry", max: 120 },
     budget: { label: "Budget (USD)", max: 40 },
     stage: { label: "Stage", max: 40 },
-    service: { label: "Service", max: 60 },
+    service: {
+      label: "Service",
+      max: 60,
+      required: true,
+      error: "Choose an option, or pick “Not sure yet”.",
+    },
     goals: {
-      label: "Goals",
+      label: "Message",
       max: 2000,
       required: true,
-      error: "Tell us a little about the project. One sentence is enough.",
+      error: "Tell us a little about what you need. One sentence is enough.",
     },
   },
   review: {

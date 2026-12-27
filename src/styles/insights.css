@@ -1,93 +1,76 @@
-#insights .section-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: clamp(28px, 4vw, 52px);
-}
 .insight-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 .article-card {
-  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: #fff;
-  display: flex;
-  flex-direction: column;
-  transition: box-shadow 0.35s;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 .article-card:hover {
-  box-shadow: 0 30px 50px -34px #0b1b3f80;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card);
+}
+.article-image {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--wash);
 }
 .article-card:last-child .article-image {
-  background: var(--blue) !important;
+  background: var(--blue);
 }
-.article-card .article-image {
-  background: var(--wash);
-  overflow: hidden;
-}
-.article-card .article-image svg {
+.article-image svg {
   width: 100%;
-  transition: transform 0.8s var(--ease);
+  height: 100%;
 }
-.article-card:hover .article-image svg {
-  transform: scale(1.035);
-}
-.article-card .article-text {
-  padding: 26px 28px 28px;
+.article-text {
   display: flex;
   flex-direction: column;
-  gap: 9px;
   flex: 1;
+  gap: 10px;
+  padding: clamp(20px, 2.2vw, 28px);
 }
-.article-card .article-text p {
+.article-text h2 {
+  font-size: var(--h-md);
+  line-height: 1.25;
+}
+.article-text > p {
   color: var(--slate);
 }
-.article-card .text-link {
+.article-text .text-link {
   margin-top: auto;
 }
-.article-card:first-child {
-  grid-row: span 2;
+.article-card:hover .text-link {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-.article-card:first-child .article-image {
-  flex: 1;
-  display: grid;
-  align-items: center;
+/* Tablets: picture on the left, text on the right */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .article-card {
+    flex-direction: row;
+  }
+  .article-image {
+    flex: 0 0 38%;
+    aspect-ratio: auto;
+    min-height: 230px;
+  }
+  .article-text {
+    justify-content: center;
+  }
+  .article-text .text-link {
+    margin-top: 0;
+  }
 }
-.article-card:first-child h3 {
-  font-size: clamp(25px, 2.6vw, 36px);
-  letter-spacing: -0.03em;
-}
-.article-card:first-child .article-text {
-  flex: none;
-}
-.article-card:not(:first-child) {
-  flex-direction: row;
-}
-.article-card:not(:first-child) .article-image {
-  flex: 0 0 38%;
-  display: grid;
-  align-items: center;
-}
-@media (max-width: 860px) {
+@media (min-width: 1101px) {
   .insight-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .article-card .article-text {
-    padding: 22px;
-  }
-}
-@media (max-width: 560px) {
-  .article-card:not(:first-child) {
-    flex-direction: column;
-  }
-  .article-card:not(:first-child) .article-image {
-    flex: none;
-  }
-  .article-card:not(:first-child) .article-image svg {
-    max-height: 230px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

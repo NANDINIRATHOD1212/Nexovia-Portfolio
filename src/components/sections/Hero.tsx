@@ -1,112 +1,101 @@
-import { AppWindow, ArrowRight, Blocks, Bot, BrainCircuit, Calendar, Cloud, Plane } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, CircleCheck, Search, ShoppingBag, UserRound } from "lucide-react";
 import { DialogButton } from "@/components/ui/DialogButton";
-import { OrbitCanvas } from "@/components/ui/OrbitCanvas";
+
+const assurances = [
+  "A written quote before any paid work",
+  "Direct contact with the people doing it",
+  "Support after launch",
+];
 
 export function Hero() {
   return (
     <section id="home" className="band">
-      <OrbitCanvas variant="hero" />
       <div>
+        <p className="section-label">SOLUTIONS FOR GROWING BUSINESSES</p>
         <h1>
-          <span>We build the</span> <span>software your</span>{" "}
-          <span className="text-brand">business runs on.</span>
+          <span>We fix what</span> <span>slows your</span> <span className="text-brand">business down.</span>
         </h1>
         <p className="lead">
-          Nexovia designs and develops websites, mobile apps, AI agents and custom software for startups and
-          growing businesses. Launch a new product, fix one that is slow or outdated, or automate work your
-          team still does by hand.
+          Too few enquiries, too much manual work, tools that don’t talk to each other. We find the cause,
+          then build the website, app or automated process that solves it.
         </p>
         <div className="button-row">
-          <a className="btn btn-primary" href="#contact">
-            Start a project <ArrowRight className="icon" aria-hidden />
-          </a>
-          <a className="btn btn-secondary" href="#services">
-            Explore our services
-          </a>
-          <DialogButton dialog="meet" className="text-link">
-            <Calendar className="icon" aria-hidden />
-            Book a meeting
+          <DialogButton dialog="review" className="btn btn-primary">
+            Get your free review <ArrowRight className="icon" aria-hidden />
           </DialogButton>
+          <a className="btn btn-secondary" href="#contact">
+            Discuss your needs
+          </a>
         </div>
-        <ul className="hero-highlights">
-          <li>
-            <AppWindow className="icon" aria-hidden />
-            Web and app development
-          </li>
-          <li>
-            <BrainCircuit className="icon" aria-hidden />
-            Generative and agentic AI
-          </li>
-          <li>
-            <Blocks className="icon" aria-hidden />
-            Custom software
-          </li>
-          <li>
-            <Plane className="icon" aria-hidden />
-            Remote-first, worldwide
-          </li>
+        <p className="hero-microcopy">A free 5-minute video on what to fix in your website or app.</p>
+        <ul className="hero-assurances" aria-label="What you can count on">
+          {assurances.map((item) => (
+            <li key={item}>
+              <Check className="icon" aria-hidden />
+              {item}
+            </li>
+          ))}
         </ul>
       </div>
-      <div className="stage" id="stage" aria-hidden="true">
-        <div className="float-card float-agent">
-          <p className="float-title">
-            <Bot className="icon" aria-hidden />
-            Support agent
-          </p>
+      <HeroExample />
+    </section>
+  );
+}
+
+const orderSteps = ["Payment confirmed", "Stock updated", "Delivery booked", "Customer emailed"];
+
+/**
+ * An invented shop as it should work: clear price, clear button, and an order that handles itself.
+ * It is the same shop the review section picks apart (see SampleStore). Decorative only.
+ * Photo: Unsplash, free for commercial use.
+ */
+function HeroExample() {
+  return (
+    <div className="hero-example">
+      <div className="hero-scene" aria-hidden="true">
+        <div className="hero-shop">
+          <div className="hero-shop-bar">
+            <b>Larch &amp; Linen</b>
+            <span>Living</span>
+            <span>Dining</span>
+            <span>Bedroom</span>
+            <Search className="icon" />
+            <UserRound className="icon" />
+            <ShoppingBag className="icon" />
+          </div>
+          <div className="hero-shop-photo">
+            <Image
+              src="/hero/lounge-chair.jpg"
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 660px) 90vw, 600px"
+            />
+          </div>
+          <div className="hero-shop-product">
+            <div>
+              <b>Ellis Lounge Chair</b>
+              <span>$420, delivery included</span>
+            </div>
+            <em>Buy now</em>
+          </div>
+        </div>
+        <div className="hero-order">
+          <p>New order</p>
+          <b>Handled automatically</b>
           <ul>
-            <li className="is-done">
-              <i></i>Read the ticket
-            </li>
-            <li className="is-done">
-              <i></i>Look up the order
-            </li>
-            <li className="is-running">
-              <i></i>Draft a reply
-            </li>
+            {orderSteps.map((step) => (
+              <li key={step}>
+                <CircleCheck className="icon" />
+                {step}
+              </li>
+            ))}
           </ul>
         </div>
-        <div className="float-card float-code">
-          <i>export</i>{" "}
-          <b>
-            <span className="code-keyword">function</span>
-          </b>{" "}
-          App() {"{"}
-          <br />
-          &nbsp; <i>return</i> &lt;<b>Store</b>
-          <span className="code-extra">
-            <br />
-            &nbsp;&nbsp;&nbsp; region=<i>&quot;any&quot;</i>
-            <br />
-            &nbsp;&nbsp;&nbsp; checkout
-          </span>{" "}
-          /&gt;
-          <br />
-          {"}"}
-        </div>
-        <div className="float-card float-deploy">
-          <p className="float-title">
-            <Cloud className="icon" aria-hidden />
-            Deploying to cloud
-          </p>
-          <p>
-            <span>API</span>
-          </p>
-          <u></u>
-          <p>
-            <span>Web app</span>
-          </p>
-          <u className="is-delayed"></u>
-        </div>
-        <div className="float-card float-phone">
-          <p className="float-title" style={{ margin: 0 }}>
-            Your app
-          </p>
-          <s></s>
-          <s></s>
-          <s></s>
-          <em>Order</em>
-        </div>
       </div>
-    </section>
+      <p className="note">Illustrative example, not a client project</p>
+    </div>
   );
 }

@@ -1,28 +1,34 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { InsightArt } from "@/components/scenes/InsightArt";
-import { insights } from "@/content/insights";
+import { insights, readingMinutes } from "@/content/insights";
 
-export function Insights({ headingLevel: Heading = "h2" }: { headingLevel?: "h1" | "h2" }) {
+/** The guide list on /insights. */
+export function Insights() {
   return (
     <section id="insights" className="band tint">
       <div className="section-head">
-        <Heading className="section-title">Practical guides before you build.</Heading>
-        <p className="lead max-w-[40ch]">
-          Short, clear advice on the decisions that shape cost and timeline.
+        <p className="section-label">BUSINESS AND TECHNOLOGY INSIGHTS</p>
+        <h1 className="section-title">Clear thinking for costly technology decisions</h1>
+        <p className="lead">
+          Practical guides for owners, founders and product teams. Each one takes a real business question,
+          compares the options fairly and gives you a way to decide, whoever does the work.
         </p>
       </div>
       <div className="insight-grid">
-        {insights.map(({ slug, title, summary }) => (
-          <Link className="article-card" key={slug} href={`/insights/${slug}`} data-reveal>
+        {insights.map((insight) => (
+          <Link className="article-card" key={insight.slug} href={`/insights/${insight.slug}`} data-reveal>
             <div className="article-image">
-              <InsightArt slug={slug} />
+              <InsightArt slug={insight.slug} />
             </div>
             <div className="article-text">
-              <h3>{title}</h3>
-              <p>{summary}</p>
+              <p className="note">
+                {insight.category} · {readingMinutes(insight)} min read
+              </p>
+              <h2>{insight.title}</h2>
+              <p>{insight.summary}</p>
               <span className="text-link">
-                Read the guide <ArrowRight className="icon" aria-hidden />
+                {insight.readMore} <ArrowRight className="icon" aria-hidden />
               </span>
             </div>
           </Link>

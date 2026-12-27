@@ -4,28 +4,24 @@
 @import "../styles/base.css" layer(components);
 @import "../styles/header.css" layer(components);
 @import "../styles/hero.css" layer(components);
-@import "../styles/tech.css" layer(components);
 @import "../styles/services.css" layer(components);
 @import "../styles/rescue.css" layer(components);
-@import "../styles/why.css" layer(components);
 @import "../styles/stack.css" layer(components);
 @import "../styles/industries.css" layer(components);
 @import "../styles/process.css" layer(components);
 @import "../styles/about.css" layer(components);
 @import "../styles/insights.css" layer(components);
-@import "../styles/starter.css" layer(components);
 @import "../styles/faq.css" layer(components);
-@import "../styles/final-cta.css" layer(components);
 @import "../styles/pages.css" layer(components);
 @import "../styles/contact.css" layer(components);
 @import "../styles/footer-dialogs.css" layer(components);
 
 @theme inline {
-  --color-brand: #1f4fe0;
-  --color-ink: #0b1b3f;
-  --color-sky: #9dbbff;
-  --color-slate-brand: #5b6784;
-  --color-tint: #f2f5fe;
+  --color-brand: var(--blue);
+  --color-ink: var(--ink);
+  --color-sky: var(--sky);
+  --color-slate-brand: var(--slate);
+  --color-tint: var(--tint);
   --font-sans: var(--font-inter);
   --font-display: var(--font-sora);
 }

@@ -45,8 +45,6 @@ export function useEnquiryForm(kind: EnquiryKind) {
     if (status === "sending") return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const phone = (data.phone ?? "").trim();
-    if (phone && !phone.startsWith("+") && data.countryCode) data.phone = `${data.countryCode} ${phone}`;
 
     const result = validateEnquiry(kind, data);
     setErrors(result.errors);
@@ -54,6 +52,9 @@ export function useEnquiryForm(kind: EnquiryKind) {
       const first = Object.keys(result.errors)
         .map((name) => form.querySelector<HTMLElement>(`[name="${name}"]`))
         .find(Boolean);
+      // A field inside a closed "more details" panel cannot take focus until the panel opens
+      const panel = first?.closest("details");
+      if (panel) panel.open = true;
       first?.focus();
       return;
     }
@@ -70,6 +71,8 @@ export function useEnquiryForm(kind: EnquiryKind) {
           website: data.website,
           elapsed: Date.now() - openedAt.current,
         }),
+        // Longer than the server waits for the email service, so a dropped connection still ends in a clear result
+        signal: AbortSignal.timeout(20_000),
       });
       setStatus(response.ok ? "sent" : "failed");
     } catch {

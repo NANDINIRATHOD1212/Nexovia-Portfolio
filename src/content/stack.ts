@@ -1,46 +1,7 @@
-export const platforms = [
-  {
-    icon: "googlecloud",
-    name: "Google Cloud",
-  },
-  {
-    icon: "azure",
-    name: "Microsoft Azure",
-  },
-  {
-    icon: "aws",
-    name: "AWS",
-  },
-  {
-    icon: "lovable",
-    name: "Lovable",
-  },
-  {
-    icon: "replit",
-    name: "Replit",
-  },
-  {
-    icon: "cursor",
-    name: "Cursor",
-  },
-  {
-    icon: "antigravity",
-    name: "Google Antigravity",
-  },
-  {
-    icon: "anthropic",
-    name: "Anthropic",
-  },
-  {
-    icon: "openai",
-    name: "OpenAI",
-  },
-];
-
-/** Remove anything here that the team cannot genuinely build with or support. */
+/** Shown on the homepage below About. Groups use the client’s words, not ours. Remove anything here that the team cannot genuinely build with or support. */
 export const stack = [
   {
-    group: "Frontend",
+    group: "Websites & portals",
     tools: [
       {
         icon: "react",
@@ -57,7 +18,7 @@ export const stack = [
     ],
   },
   {
-    group: "Mobile",
+    group: "Mobile apps",
     tools: [
       {
         icon: "flutter",
@@ -78,7 +39,7 @@ export const stack = [
     ],
   },
   {
-    group: "Backend",
+    group: "Business systems",
     tools: [
       {
         icon: "java",
@@ -99,7 +60,7 @@ export const stack = [
     ],
   },
   {
-    group: "AI",
+    group: "Automation & AI",
     tools: [
       {
         icon: "openai",
@@ -121,11 +82,6 @@ export const stack = [
         icon: "langgraph",
         name: "LangGraph",
       },
-    ],
-  },
-  {
-    group: "Automation",
-    tools: [
       {
         icon: "n8n",
         name: "n8n",
@@ -141,7 +97,7 @@ export const stack = [
     ],
   },
   {
-    group: "Database",
+    group: "Data & hosting",
     tools: [
       {
         icon: "postgresql",
@@ -159,11 +115,6 @@ export const stack = [
         icon: "firebase",
         name: "Firebase",
       },
-    ],
-  },
-  {
-    group: "Cloud & Infrastructure",
-    tools: [
       {
         icon: "aws",
         name: "AWS",
