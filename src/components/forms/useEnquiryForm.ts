@@ -49,9 +49,15 @@ export function useEnquiryForm(kind: EnquiryKind) {
     const result = validateEnquiry(kind, data);
     setErrors(result.errors);
     if (!result.valid) {
-      const first = Object.keys(result.errors)
-        .map((name) => form.querySelector<HTMLElement>(`[name="${name}"]`))
-        .find(Boolean);
+      // The first problem in the order the visitor sees the fields
+      const field = Array.from(form.elements).find(
+        (element) => (element.getAttribute("name") ?? "") in result.errors,
+      ) as HTMLInputElement | undefined;
+      // A hidden value, such as the meeting time, is set by the visible choices beside it
+      const first =
+        field?.type === "hidden"
+          ? field.closest(".field")?.querySelector<HTMLElement>("input:not([type=hidden])")
+          : field;
       // A field inside a closed "more details" panel cannot take focus until the panel opens
       const panel = first?.closest("details");
       if (panel) panel.open = true;

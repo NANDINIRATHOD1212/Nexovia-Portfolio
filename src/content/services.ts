@@ -2,6 +2,7 @@ import { aiServices } from "./service-pages/ai";
 import { automationServices } from "./service-pages/automation";
 import { businessTechnologyServices } from "./service-pages/business-technology";
 import { developmentServices } from "./service-pages/development";
+import { systemServices } from "./service-pages/systems";
 import type { CategoryId, Service } from "./service-pages/types";
 
 export type { CategoryId, Service };
@@ -44,8 +45,8 @@ export const serviceCategories: Category[] = [
     headline: "Build the product your business needs",
     description:
       "Launch something new, improve what you have or replace what no longer fits. We match the way it is built to your goal and budget, from a simple internal tool to a full product.",
-    short: "Websites, apps, online stores and software",
-    services: developmentServices,
+    short: "Websites, apps, SaaS, ERP and CRM systems",
+    services: [...developmentServices, ...systemServices],
   },
   {
     id: "business-technology",
@@ -60,6 +61,14 @@ export const serviceCategories: Category[] = [
 
 export const services = serviceCategories.flatMap((category) => category.services);
 
+/** Names only. Client components receive this instead of the full text, which would slow every page. */
+export const serviceMenu = serviceCategories.map(({ id, name, services }) => ({
+  id,
+  name,
+  services: services.map(({ slug, title }) => ({ slug, title })),
+}));
+export type ServiceMenu = typeof serviceMenu;
+
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
 
 export const getCategory = (slug: string) =>
@@ -72,15 +81,22 @@ export const commonNeeds: { need: string; slugs: string[] }[] = [
     slugs: ["saas-development", "ui-ux-design", "ai-assisted-development"],
   },
   { need: "Get a business website, store or app", slugs: ["web-development", "ecommerce", "mobile-apps"] },
+  { need: "Connect the systems we already use", slugs: ["api-integration", "ai-automation"] },
   { need: "Stop doing repetitive work by hand", slugs: ["ai-automation", "zapier-automation", "agentic-ai"] },
   {
     need: "Bring AI into the way we work",
     slugs: ["ai-consulting", "ai-integration", "ai-chatbot-development"],
   },
-  { need: "Replace spreadsheets with one system", slugs: ["custom-software", "no-code-low-code"] },
+  {
+    need: "Replace spreadsheets with one system",
+    slugs: ["erp-development", "crm-development", "custom-software"],
+  },
   {
     need: "Fix or improve what we already have",
     slugs: ["technology-consulting", "web-development", "it-consulting"],
   },
-  { need: "Sort out our cloud and IT", slugs: ["cloud-services", "it-consulting"] },
+  {
+    need: "Look after our software, cloud and IT",
+    slugs: ["software-maintenance", "cloud-services", "it-consulting"],
+  },
 ];

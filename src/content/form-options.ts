@@ -1,4 +1,4 @@
-import { serviceCategories } from "./services";
+import type { ServiceMenu } from "./services";
 
 export const budgets = [
   "Under $1,000",
@@ -17,11 +17,8 @@ export const projectStages = [
   "Ready to start",
 ] as const;
 
-/** "How can we help?" list, grouped by service category */
-export const serviceOptions = [
+/** "How can we help?" list, grouped by service category. The categories come from serviceMenu. */
+export const serviceOptions = (menu: ServiceMenu) => [
   { label: "Not sure where to start?", options: ["Not sure yet", "Other"] },
-  ...serviceCategories.map(({ name, services }) => ({
-    label: name,
-    options: services.map(({ title }) => title),
-  })),
+  ...menu.map(({ name, services }) => ({ label: name, options: services.map(({ title }) => title) })),
 ];

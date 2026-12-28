@@ -142,33 +142,33 @@
 }
 
 /* Hero example on services without an illustration */
-.hero-example {
+.service-example {
   padding: clamp(22px, 2.4vw, 32px);
   background: #fff;
   border-radius: var(--radius-card);
   color: var(--ink);
 }
-.page-hero .hero-example p {
+.page-hero .service-example p {
   margin: 0 0 6px;
   color: var(--slate);
   font-size: var(--text-sm);
 }
-.hero-example h2 {
+.service-example h2 {
   font-size: var(--h-md);
   line-height: 1.25;
 }
-.hero-example ul {
+.service-example ul {
   margin-top: 16px;
 }
-.hero-example li {
+.service-example li {
   position: relative;
   padding: 0 0 16px 26px;
   line-height: 1.45;
 }
-.hero-example li:last-child {
+.service-example li:last-child {
   padding-bottom: 0;
 }
-.hero-example li::before {
+.service-example li::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -180,7 +180,7 @@
   border-radius: 50%;
   background: #fff;
 }
-.hero-example .is-sequence li:not(:last-child)::after {
+.service-example .is-sequence li:not(:last-child)::after {
   content: "";
   position: absolute;
   top: 12px;

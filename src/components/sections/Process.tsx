@@ -1,4 +1,6 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { DialogButton } from "@/components/ui/DialogButton";
+import { Tick } from "@/components/ui/Tick";
 import { processStages } from "@/content/process";
 
 /** How we work: four numbered stages, each ending with what the client receives. */
@@ -25,7 +27,7 @@ export function Process() {
             <div className="stage-output">
               <p>You get</p>
               <p>
-                <Check className="icon" aria-hidden />
+                <Tick />
                 {output}
               </p>
             </div>
@@ -33,10 +35,10 @@ export function Process() {
         ))}
       </ol>
       <div className="process-end">
-        <p>Not sure what you need yet? Describe the problem and we’ll suggest where to start.</p>
-        <a className="btn btn-primary" href="#contact">
-          Discuss your needs <ArrowRight className="icon" aria-hidden />
-        </a>
+        <p>Not sure what you need yet? Talk it through with us first.</p>
+        <DialogButton dialog="meet" className="btn btn-primary">
+          Book a meeting <ArrowRight className="icon" aria-hidden />
+        </DialogButton>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Minus, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ServiceCta } from "@/components/forms/ServiceCta";
 import { Scene } from "@/components/scenes";
 import { FaqList } from "@/components/sections/FaqList";
@@ -9,6 +9,7 @@ import { DialogButton } from "@/components/ui/DialogButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/ui/PageHero";
 import { PlatformComparison } from "@/components/ui/PlatformComparison";
+import { Tick } from "@/components/ui/Tick";
 import type { Item } from "@/content/service-pages/types";
 import { getCategory, getService, services } from "@/content/services";
 import { site } from "@/content/site";
@@ -31,15 +32,15 @@ export async function generateMetadata({ params }: Props) {
     : {};
 }
 
-type ListProps = { title: string; items: string[]; icon: LucideIcon; className?: string };
+type ListProps = { title: string; items: string[]; minus?: boolean; className?: string };
 
-const List = ({ title, items, icon: Icon, className }: ListProps) => (
+const List = ({ title, items, minus, className }: ListProps) => (
   <div className={className}>
     <h3>{title}</h3>
     <ul>
       {items.map((item) => (
         <li key={item}>
-          <Icon className="icon" aria-hidden />
+          <Tick minus={minus} />
           {item}
         </li>
       ))}
@@ -81,7 +82,7 @@ export default async function ServicePage({ params }: Props) {
         <ul>
           {service.capabilities.map((item) => (
             <li key={item}>
-              <Check className="icon" aria-hidden />
+              <Tick />
               {item}
             </li>
           ))}
@@ -135,8 +136,8 @@ export default async function ServicePage({ params }: Props) {
       <>
         <Head label="IS IT RIGHT FOR YOU?" title={decision.title} />
         <div className="service-detail is-pair">
-          <List title={decision.yes.title} items={decision.yes.items} icon={Check} />
-          <List className="is-problem" title={decision.no.title} items={decision.no.items} icon={Minus} />
+          <List title={decision.yes.title} items={decision.yes.items} />
+          <List className="is-problem" title={decision.no.title} items={decision.no.items} minus />
         </div>
       </>
     )
@@ -184,7 +185,7 @@ export default async function ServicePage({ params }: Props) {
             <Scene name={service.scene} />
           ) : (
             example && (
-              <div className="hero-example">
+              <div className="service-example">
                 <p>Illustrative example</p>
                 <h2>{example.title}</h2>
                 <ul className={service.approachFirst ? "" : "is-sequence"}>
@@ -207,8 +208,8 @@ export default async function ServicePage({ params }: Props) {
       <section className="band">
         <Head label="THE CHALLENGE" title={challenges.title} />
         <div className="service-detail is-pair">
-          <List className="is-problem" title="What gets in the way" items={challenges.items} icon={Minus} />
-          <List title="What improves" items={service.outcomes} icon={ArrowRight} />
+          <List className="is-problem" title="What gets in the way" items={challenges.items} minus />
+          <List title="What improves" items={service.outcomes} />
         </div>
       </section>
       {Object.entries(sections).map(([name, content], index) => (

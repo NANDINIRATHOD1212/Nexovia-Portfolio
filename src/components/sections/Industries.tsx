@@ -2,7 +2,8 @@
 import { useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Tick } from "@/components/ui/Tick";
 import { industries } from "@/content/industries";
 
 /** Keeps words such as E-commerce on one line. */
@@ -34,10 +35,7 @@ export function Industries() {
       <div className="section-head">
         <p className="section-label">INDUSTRIES</p>
         <h2>Every industry has its own bottlenecks. We start with yours.</h2>
-        <p className="lead">
-          What slows down a clinic is not what slows down a warehouse. Choose your industry to see where we
-          can help.
-        </p>
+        <p className="lead">Choose your industry to see where we can help.</p>
       </div>
       <div role="tablist" aria-label="Industries" className="industry-tabs" onKeyDown={onKeyDown}>
         {industries.map(({ id, icon: Icon, name }, index) => (
@@ -58,7 +56,7 @@ export function Industries() {
       </div>
       <div className="industry-panels">
         {industries.map(({ id, name, audience, description, areas, gains, service, image }, index) => (
-          <article
+          <div
             key={id}
             role="tabpanel"
             id={`industry-${id}`}
@@ -82,17 +80,14 @@ export function Industries() {
               <ul className="industry-gains">
                 {gains.map((gain) => (
                   <li key={gain}>
-                    <Check className="icon" aria-hidden />
+                    <Tick />
                     {gain}
                   </li>
                 ))}
               </ul>
               <div className="industry-actions">
-                <a className="btn btn-primary" href="#contact">
-                  Discuss your needs <ArrowRight className="icon" aria-hidden />
-                </a>
                 <Link className="btn btn-secondary" href={`/services/${service.slug}`} prefetch={false}>
-                  {service.label}
+                  {service.label} <ArrowRight className="icon" aria-hidden />
                 </Link>
               </div>
             </div>
@@ -105,7 +100,7 @@ export function Industries() {
                 style={{ objectPosition: image.focus }}
               />
             </div>
-          </article>
+          </div>
         ))}
       </div>
       <p className="industry-other">

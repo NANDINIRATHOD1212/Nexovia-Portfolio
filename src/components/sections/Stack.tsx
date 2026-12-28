@@ -9,9 +9,8 @@ export function Stack() {
         <p className="section-label">TECHNOLOGY</p>
         <h2>Dependable tools, chosen to suit you</h2>
         <p className="lead">
-          You don’t need to know these names to work with us. We choose what fits your budget, your team and
-          the systems you already have. They are widely used, so another team could take over if you ever
-          needed one.
+          You don’t need to know these names. We choose what fits your budget, your team and the systems you
+          already have.
         </p>
       </div>
       <div className="stack-list" data-reveal>

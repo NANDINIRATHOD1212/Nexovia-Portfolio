@@ -514,8 +514,32 @@
   .service-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  /* These categories have eight or four services, which fill rows of four */
+  /* These categories have four, eight or twelve services, which fill rows of four */
   :is(#ai, #automation, #development) .service-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Phones: shorter cards, and categories in pairs */
+@media (max-width: 599px) {
+  .service-cards {
+    gap: 12px;
+  }
+  .service-cards .right-if,
+  .solution-goal p,
+  .category-links p {
+    display: none;
+  }
+  .category-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-links .icon {
+    grid-row: auto;
+  }
+  .category-links li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 8px;
+    padding: 16px;
   }
 }

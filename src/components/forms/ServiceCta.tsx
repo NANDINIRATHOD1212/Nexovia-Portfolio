@@ -6,7 +6,7 @@ export function ServiceCta({ service }: { service: string }) {
   const { prefill } = useEnquiry();
   return (
     <a className="btn btn-light" href="#contact" onClick={() => prefill({ service })}>
-      Discuss your needs
+      Discuss your project
     </a>
   );
 }

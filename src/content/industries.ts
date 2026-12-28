@@ -26,7 +26,7 @@ export const industries: Industry[] = [
     name: "Healthcare",
     audience: "Clinics and care providers",
     description:
-      "Front desks lose hours to phone bookings, paper forms and missed appointments while patients wait for answers. We make booking, intake and follow-up simpler, so staff have more time for the people in front of them.",
+      "Phone bookings, paper forms and missed appointments take hours from the front desk. We make booking, intake and follow-up simpler.",
     areas: [
       { title: "Booking", text: "Patients choose a time online" },
       { title: "Intake", text: "Forms completed before the visit" },
@@ -46,7 +46,7 @@ export const industries: Industry[] = [
     name: "Finance",
     audience: "Advisers, lenders and accountants",
     description:
-      "Clients expect quick answers, but work stalls when documents arrive by email and approvals wait in someone’s inbox. We bring requests, documents and decisions into one clear process your team can follow and check.",
+      "Work stalls when documents arrive by email and approvals wait in an inbox. We bring requests, documents and decisions into one process.",
     areas: [
       { title: "Onboarding", text: "One secure place for documents" },
       { title: "Approvals", text: "A clear owner for every step" },
@@ -70,7 +70,7 @@ export const industries: Industry[] = [
     name: "Retail & E-commerce",
     audience: "Shops, brands and online stores",
     description:
-      "Sales slip away when products are hard to find, checkout is slow or the stock count is wrong. We make buying easier and keep your shop, website and orders in step, so you only sell what you have.",
+      "Sales slip away when checkout is slow or the stock count is wrong. We make buying easier and keep shop, website and orders in step.",
     areas: [
       { title: "Buying", text: "Fewer steps from basket to payment" },
       { title: "Stock", text: "One count for shop and website" },
@@ -94,7 +94,7 @@ export const industries: Industry[] = [
     name: "SaaS & Technology",
     audience: "Software companies and startups",
     description:
-      "New users leave when setup is confusing, and small teams end up answering the same questions instead of improving the product. We help you launch a focused first version, guide users to early value and take routine work off your team.",
+      "New users leave when setup is confusing. We help you launch a focused first version, guide users to early value and reduce repeat questions.",
     areas: [
       { title: "First version", text: "Only what customers need first" },
       { title: "Onboarding", text: "A clear path for new users" },
@@ -114,7 +114,7 @@ export const industries: Industry[] = [
     name: "Logistics",
     audience: "Transport, delivery and warehousing",
     description:
-      "Plans change by the hour, yet many teams still work from spreadsheets and chase drivers by phone. We connect orders, dispatch and delivery updates, so the office, drivers and customers all see the same information.",
+      "Plans change by the hour while teams rely on spreadsheets and phone calls. We connect orders, dispatch and delivery updates.",
     areas: [
       { title: "Dispatch", text: "Jobs planned and assigned in one place" },
       { title: "On the road", text: "Proof of delivery from a phone" },
@@ -134,7 +134,7 @@ export const industries: Industry[] = [
     name: "Real Estate",
     audience: "Agents, developers and property managers",
     description:
-      "Enquiries arrive from property sites, calls and social media, and a slow reply can cost you the viewing. We bring every lead into one list, make viewings easy to book and keep buyers, tenants and owners informed.",
+      "Enquiries arrive from many places, and a slow reply can cost the viewing. We bring every lead into one list and make viewings easy to book.",
     areas: [
       { title: "Enquiries", text: "Every lead in one list" },
       { title: "Viewings", text: "Booked without back-and-forth" },
@@ -145,7 +145,7 @@ export const industries: Industry[] = [
       "Buyers and tenants know what happens next",
       "Owner updates that take less time to prepare",
     ],
-    service: { slug: "web-development", label: "Explore websites and portals" },
+    service: { slug: "crm-development", label: "Explore CRM systems" },
     image: { src: "/industries/real-estate.jpg", alt: "Bright living room of a home ready for viewing" },
   },
 ];

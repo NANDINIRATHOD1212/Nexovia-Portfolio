@@ -44,7 +44,6 @@ function MeetingFormFields() {
   return (
     <>
       <form {...formProps}>
-        <input type="hidden" name="time" value={time} />
         <div className="field">
           <span className="field-label" id="day-label">
             Day
@@ -78,6 +77,7 @@ function MeetingFormFields() {
               </label>
             ))}
           </div>
+          <input type="hidden" name="time" value={time} />
           {errors.time && !time && (
             <p className="field-error" role="alert">
               {errors.time}

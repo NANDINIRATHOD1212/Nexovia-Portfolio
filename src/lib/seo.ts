@@ -45,7 +45,7 @@ export const organisationSchema = {
   founder: team
     .filter((member) => member.role === "Founder")
     .map(({ name }) => ({ "@type": "Person", name })),
-  areaServed: ["India", "United States", "United Kingdom", "Europe", "United Arab Emirates", "Middle East"],
+  areaServed: ["India", "United States", "United Kingdom", "Europe", "United Arab Emirates", "Australia"],
   knowsAbout: services.map((service) => service.title),
   sameAs: Object.values(site.social).filter(Boolean),
 };

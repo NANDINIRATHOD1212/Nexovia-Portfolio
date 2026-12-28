@@ -1,5 +1,5 @@
 /**
- * Building blocks of guides and legal pages.
+ * Building blocks of guides. Legal pages use their own format in content/legal.
  * Text may contain **bold** and [links](/services/web-development).
  */
 export type ContentBlock =

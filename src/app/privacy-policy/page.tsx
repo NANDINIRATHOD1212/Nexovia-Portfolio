@@ -1,13 +1,8 @@
-import { LegalPage } from "@/components/ui/LegalPage";
-import { privacyPolicy } from "@/content/legal";
-import { pageMetadata } from "@/lib/seo";
+import { LegalPage, legalMetadata } from "@/components/ui/LegalPage";
+import { privacy } from "@/content/legal/privacy";
 
-export const metadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "How Nexovia Technologies collects, uses and protects the details you share with us.",
-  path: "/privacy-policy",
-});
+export const metadata = legalMetadata(privacy);
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage title="Privacy Policy" blocks={privacyPolicy} />;
+  return <LegalPage document={privacy} name="privacy" />;
 }

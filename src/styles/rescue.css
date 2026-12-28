@@ -694,3 +694,17 @@
     border: 0;
   }
 }
+
+/* Homepage on phones: a shorter sample, with the problem and its fix. The full version is on /free-review. */
+@media (max-width: 699px) {
+  .audit.is-compact .spot-image {
+    aspect-ratio: 1;
+  }
+  .audit.is-compact .finding-where,
+  .audit.is-compact .finding-where ~ p:not(.finding-fix) {
+    display: none;
+  }
+  .audit.is-compact .findings li {
+    padding: 14px 0;
+  }
+}

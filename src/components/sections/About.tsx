@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Globe, Lock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { DialogButton } from "@/components/ui/DialogButton";
+import { Tick } from "@/components/ui/Tick";
 import { demoProjects, team } from "@/content/team";
 
 const initials = (name: string) =>
@@ -14,8 +15,8 @@ const initials = (name: string) =>
 /** Commitments the team controls and can keep. Do not add results or client claims without evidence. */
 const commitments = [
   "The simplest option that solves the problem, even if it is the smaller job",
-  "A written scope and quote before any paid work begins",
   "Plain language, including the trade-offs",
+  "Documentation and handover notes, so another team could take over",
   "An honest answer if we are not the right fit",
 ];
 
@@ -27,12 +28,12 @@ export function About() {
         <p className="section-label">ABOUT US</p>
         <h2>We understand the business first. Then we build.</h2>
         <p className="lead">
-          Nexovia Technologies is a business solutions company based in India. We help growing businesses win
-          customers, save time and replace tools that no longer fit.
+          Nexovia Technologies is a software and technology partner based in India, open to clients worldwide.
+          We build practical solutions and stay to support them.
         </p>
         <p className="lead">
-          We are a new company, and we would rather say so than borrow credibility. Judge us on how we work:
-          start with a free review, see the quality of our thinking, then decide.
+          We are a new, founder-led company. Judge us on the work: ask for a free review, see how we think,
+          then decide.
         </p>
         <DialogButton dialog="review" className="btn btn-primary">
           Get your free review <ArrowRight className="icon" aria-hidden />
@@ -82,7 +83,7 @@ export function About() {
           <ul>
             {commitments.map((item) => (
               <li key={item}>
-                <Check className="icon" aria-hidden />
+                <Tick />
                 {item}
               </li>
             ))}
@@ -92,10 +93,6 @@ export function About() {
           <li>
             <Globe className="icon" aria-hidden />
             Working hours overlap the UAE, Europe, the UK and US mornings
-          </li>
-          <li>
-            <Lock className="icon" aria-hidden />
-            NDA available on request
           </li>
         </ul>
       </div>

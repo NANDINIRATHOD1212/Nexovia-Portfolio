@@ -5,6 +5,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { DialogButton } from "@/components/ui/DialogButton";
 import { Logo } from "@/components/ui/Logo";
+import type { ServiceMenu } from "@/content/services";
 import { menu } from "@/content/site";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
@@ -14,7 +15,9 @@ const ease = [0.2, 0.75, 0.2, 1] as const;
 const closed = { clipPath: "circle(0px at calc(100% - 44px) 38px)" };
 const opened = { clipPath: "circle(150% at calc(100% - 44px) 38px)" };
 
-export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+type Props = { open: boolean; services: ServiceMenu; onClose: () => void };
+
+export function MobileMenu({ open, services, onClose }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const calm = usePrefersReducedMotion();
 
@@ -85,6 +88,17 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   {label}
                   <ArrowUpRight className="icon" aria-hidden />
                 </Link>
+                {href === "/services" && (
+                  <ul>
+                    {services.map(({ id, name }) => (
+                      <li key={id}>
+                        <Link href={`/services#${id}`} onClick={onClose}>
+                          {name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </m.div>
             ))}
           </nav>
@@ -93,7 +107,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               Get your free review
             </DialogButton>
             <a className="btn btn-ghost" href="#contact" onClick={onClose}>
-              Discuss your needs
+              Discuss your project
             </a>
           </div>
         </m.div>

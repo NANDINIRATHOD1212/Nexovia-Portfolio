@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Mail, Phone } from "lucide-react";
-import { PauseMotion } from "@/components/layout/PauseMotion";
+import { Mail, Phone } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Logo } from "@/components/ui/Logo";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -15,9 +14,7 @@ export function Footer() {
       <div className="footer-grid">
         <div>
           <Logo />
-          <p>
-            We help growing businesses win customers, cut manual work and replace tools that no longer fit.
-          </p>
+          <p>Websites, apps, business systems and automation for growing companies.</p>
           <p>Based in India. Open to clients worldwide.</p>
         </div>
         <div>
@@ -84,11 +81,7 @@ export function Footer() {
         <p>© {new Date().getFullYear()} Nexovia Technologies. All rights reserved.</p>
         <div>
           <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
-          <PauseMotion />
-          <a href="#top">
-            Back to top <ArrowUp className="icon" aria-hidden />
-          </a>
+          <Link href="/terms">Terms &amp; Conditions</Link>
         </div>
       </div>
     </footer>

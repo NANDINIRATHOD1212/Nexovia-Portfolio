@@ -4,15 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { ServicesMenu } from "@/components/layout/ServicesMenu";
 import { DialogButton } from "@/components/ui/DialogButton";
 import { Logo } from "@/components/ui/Logo";
+import type { ServiceMenu } from "@/content/services";
 import { menu } from "@/content/site";
 
 /** Homepage sections in page order. Sections without a menu item highlight nothing. */
 const sections: Record<string, string> = {
   home: "",
   review: "",
-  services: "/#services",
+  services: "/services",
   industries: "",
   "how-we-work": "/#how-we-work",
   about: "/#about",
@@ -21,7 +23,7 @@ const sections: Record<string, string> = {
   contact: "",
 };
 
-export function Header() {
+export function Header({ menu: services }: { menu: ServiceMenu }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -52,19 +54,21 @@ export function Header() {
         <Logo />
         <nav aria-label="Main">
           {menu.map(({ label, href }) => (
-            <Link
-              key={label}
-              href={href}
-              className={isCurrent(href) ? "is-current" : ""}
-              aria-current={isCurrent(href) ? "true" : undefined}
-            >
-              {label}
-            </Link>
+            <div key={label}>
+              <Link
+                href={href}
+                className={isCurrent(href) ? "is-current" : ""}
+                aria-current={isCurrent(href) ? "true" : undefined}
+              >
+                {label}
+              </Link>
+              {href === "/services" && <ServicesMenu menu={services} />}
+            </div>
           ))}
         </nav>
         <div className="header-actions">
           <a className="btn btn-secondary header-secondary" href="#contact">
-            Discuss your needs
+            Discuss your project
           </a>
           <DialogButton dialog="review" className="btn btn-primary">
             Get your free review
@@ -81,7 +85,7 @@ export function Header() {
           <Menu className="icon" aria-hidden />
         </button>
       </header>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} services={services} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

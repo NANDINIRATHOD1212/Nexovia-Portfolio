@@ -129,6 +129,16 @@ svg {
   height: 1.25em;
   flex: none;
 }
+.tick circle {
+  fill: currentColor;
+}
+.tick path {
+  fill: none;
+  stroke: var(--tick-mark, #fff);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .brand-icon {
   fill: currentColor;
 }
@@ -253,11 +263,6 @@ svg {
 }
 #main:focus {
   outline: 0;
-}
-.motion-paused *,
-.motion-paused *::before,
-.motion-paused *::after {
-  animation-play-state: paused !important;
 }
 .note {
   font-size: var(--text-sm);

@@ -1,6 +1,6 @@
-import { Check } from "lucide-react";
 import { BookingPanel } from "@/components/forms/BookingPanel";
 import { PageHero } from "@/components/ui/PageHero";
+import { Tick } from "@/components/ui/Tick";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -38,7 +38,7 @@ export default function BookPage() {
             <ul className="detail-list">
               {agenda.map((item) => (
                 <li key={item}>
-                  <Check className="icon" aria-hidden />
+                  <Tick />
                   {item}
                 </li>
               ))}

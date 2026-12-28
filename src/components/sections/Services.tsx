@@ -12,15 +12,14 @@ export function Services() {
         back={{ href: "/", label: "Home" }}
         intro={
           <p>
-            Launch a product, win more enquiries, automate routine work, bring in AI or get your systems in
-            order. Come to us for one service or the whole project. We start with the problem and suggest the
-            simplest option that solves it.
+            Come to us for one service or a whole project. We start with the problem and suggest the simplest
+            option that solves it.
           </p>
         }
       >
         <div className="button-row">
           <a className="btn btn-light" href="#contact">
-            Discuss your needs
+            Discuss your project
           </a>
           <DialogButton dialog="meet" className="btn btn-ghost">
             Book a meeting

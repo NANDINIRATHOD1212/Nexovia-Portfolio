@@ -29,7 +29,10 @@ export function AuditPreview({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <div className={`audit ${hovered === null ? "" : "is-focused"}`} data-reveal>
+    <div
+      className={`audit ${compact ? "is-compact" : ""} ${hovered === null ? "" : "is-focused"}`}
+      data-reveal
+    >
       <div className="audit-bar">
         {compact ? (
           <p className="audit-title">

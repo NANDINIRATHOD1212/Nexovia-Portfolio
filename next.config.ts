@@ -9,6 +9,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hides the round "N" badge that Next.js shows in development. Errors still appear.
+  devIndicators: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
@@ -16,6 +18,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/contact", destination: "/#contact", permanent: false },
       { source: "/about", destination: "/#about", permanent: false },
+      // The Terms moved to a shorter address
+      { source: "/terms-and-conditions", destination: "/terms", permanent: true },
     ];
   },
 };

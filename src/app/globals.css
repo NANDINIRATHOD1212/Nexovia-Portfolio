@@ -13,6 +13,7 @@
 @import "../styles/insights.css" layer(components);
 @import "../styles/faq.css" layer(components);
 @import "../styles/pages.css" layer(components);
+@import "../styles/legal.css" layer(components);
 @import "../styles/contact.css" layer(components);
 @import "../styles/footer-dialogs.css" layer(components);
 

@@ -71,9 +71,9 @@ Text lives in `src/content`, apart from the headings and short introductions, wh
 | ------------------------------------------------------------------ | -------------------------------------- |
 | `site.ts`                                                          | Email, phone, social links, page title |
 | `team.ts`                                                          | Founder and team members               |
-| `services.ts`                                                      | The nine services and their pages      |
+| `services.ts`, `service-pages/`                                    | The 27 services and their pages        |
 | `faq.ts`, `insights.ts`, `industries.ts`, `process.ts`, `stack.ts` | Matching sections                      |
-| `legal.ts`                                                         | Privacy Policy and Terms               |
+| `legal/`                                                           | Privacy Policy and Terms               |
 
 **Add a team member:** put a square photo in `public/team`, then add a line to `team.ts`:
 
@@ -109,7 +109,9 @@ tests            Validation and rate-limit tests
 - [ ] Resend connected and a real test enquiry received
 - [ ] Cal.com connected and a test booking made
 - [ ] Domain connected and `NEXT_PUBLIC_SITE_URL` set
-- [ ] Privacy Policy and Terms reviewed by a legal professional, then `legalReviewed: true` in `site.ts`
+- [ ] Company details filled in `src/content/legal/details.ts`, and its default periods confirmed
+- [ ] Privacy Policy and Terms reviewed by a legal professional, then `legalReviewed: true` in `site.ts`. Until both are done, the two pages ask search engines not to list them
+- [ ] Privacy Policy updated before adding analytics, cookies, a chatbot, a newsletter or online payments
 - [ ] Technologies in `stack.ts` confirmed by the team
 - [ ] Site checked on an iPhone, an Android phone, Safari and Firefox
 - [ ] `sitemap.xml` submitted in Google Search Console

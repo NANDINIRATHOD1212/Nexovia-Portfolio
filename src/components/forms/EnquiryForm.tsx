@@ -6,10 +6,10 @@ import { Field, Honeypot, PrivacyNote, SubmitButton } from "@/components/forms/f
 import { FormResult } from "@/components/forms/FormResult";
 import { useEnquiryForm } from "@/components/forms/useEnquiryForm";
 import { budgets, projectStages, serviceOptions } from "@/content/form-options";
-import { industryNames } from "@/content/industries";
+import type { ServiceMenu } from "@/content/services";
 
 /** Four required fields up front. Everything else sits under "Add more details". */
-export function EnquiryForm() {
+export function EnquiryForm({ menu, industryNames }: { menu: ServiceMenu; industryNames: string[] }) {
   const { errors, status, values, message, reset, formProps } = useEnquiryForm("project");
   const { pending } = useEnquiry();
   const lastSuggestion = useRef("");
@@ -77,7 +77,7 @@ export function EnquiryForm() {
             placeholder="you@company.com"
             error={errors.email}
           />
-          {select("service", "How can we help?", "Choose an option", serviceOptions, true)}
+          {select("service", "How can we help?", "Choose an option", serviceOptions(menu), true)}
           <Field kind="project" name="goals" label="What would you like to change?" wide error={errors.goals}>
             {(shared) => (
               <textarea

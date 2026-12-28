@@ -39,6 +39,7 @@
   height: 18px;
   margin-top: 2px;
   color: var(--sky);
+  --tick-mark: var(--ink);
 }
 .contact-form form,
 .contact-form .form-result {

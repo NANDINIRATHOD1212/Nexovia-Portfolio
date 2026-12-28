@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check, Layers, UserRoundPlus, Workflow } from "lucide-react";
+import { ArrowRight, Layers, UserRoundPlus, Workflow } from "lucide-react";
+import { Tick } from "@/components/ui/Tick";
 import { categoryIcons } from "@/components/ui/categoryIcons";
 import { pillars } from "@/content/pillars";
 import { serviceCategories } from "@/content/services";
@@ -40,7 +41,7 @@ export function ServicePillars() {
                       <Link href={`/services/${slug}`}>{need}</Link>
                     </h4>
                     <p>
-                      <Check className="icon" aria-hidden />
+                      <Tick />
                       <span>
                         <span className="visually-hidden">What we put in place: </span>
                         {answer}
@@ -55,15 +56,12 @@ export function ServicePillars() {
         })}
         <div className="solution-end">
           <p>
-            <b>Is it something else, or more than one of these?</b> We can fix a single problem or handle the
-            whole project, from first design to launch.
+            <b>Something else, or more than one of these?</b> We can fix a single problem or run the whole
+            project.
           </p>
           <div className="button-row">
-            <a className="btn btn-primary" href="#contact">
-              Discuss your needs <ArrowRight className="icon" aria-hidden />
-            </a>
-            <Link className="text-link" href="/services">
-              See all services <ArrowRight className="icon" aria-hidden />
+            <Link className="btn btn-primary" href="/services">
+              Explore all services <ArrowRight className="icon" aria-hidden />
             </Link>
           </div>
         </div>

@@ -42,9 +42,9 @@ export const pillars = [
         answer: "An AI assistant that uses your documents",
       },
       {
-        slug: "agentic-ai",
-        need: "One job means juggling several systems",
-        answer: "An AI agent that asks before key actions",
+        slug: "erp-development",
+        need: "Stock, sales and accounts never match",
+        answer: "One connected ERP system for every team",
       },
     ],
   },

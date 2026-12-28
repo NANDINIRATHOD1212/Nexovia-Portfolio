@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Contact } from "@/components/sections/Contact";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { serviceMenu } from "@/content/services";
 import { site } from "@/content/site";
 import { organisationSchema, pageMetadata } from "@/lib/seo";
 import "./globals.css";
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         <EnquiryProvider>
-          <Header />
+          <Header menu={serviceMenu} />
           <main id="main" tabIndex={-1}>
             {children}
             <Contact />
